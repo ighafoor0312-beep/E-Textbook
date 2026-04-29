@@ -1,0 +1,3221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Algorithms & Data Structures — Interactive E-Textbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* Replit-style cream + terracotta palette */
+  --bg:        #f5efe6;
+  --bg-2:      #ede5d6;
+  --card:      #f0e9dc;
+  --card-2:    #e8e0d0;
+  --ink:       #1a2233;
+  --ink-2:     #34405a;
+  --muted:     #6b7280;
+  --muted-2:   #9ca3af;
+  --accent:    #d97742;
+  --accent-2:  #c46838;
+  --accent-soft:#f5d9c2;
+  --accent-bg: #fbe9d7;
+  --line:      #d8cfbb;
+  --line-soft: #e3d9c4;
+  --ok:        #4f9e6e;
+  --bad:       #c0524b;
+
+  --serif: 'Lora', 'Georgia', serif;
+  --sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --mono:  'JetBrains Mono', Consolas, monospace;
+  --navh: 64px;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+/* ============================================================
+   TOP NAVBAR
+============================================================ */
+.navbar{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  height: var(--navh);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.navbar.scrolled{ border-bottom-color: var(--line); }
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.brand .icon{
+  width: 22px; height: 22px;
+  color: var(--accent);
+}
+.brand .name{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.nav-links{
+  display: flex;
+  gap: 4px;
+  margin-left: 48px;
+}
+.nav-link{
+  padding: 7px 14px;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+}
+.nav-link:hover{ color: var(--ink); background: var(--bg-2); }
+.nav-link.active{ color: var(--accent); font-weight: 600; }
+
+.nav-right{
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.theme-btn{
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.theme-btn:hover{ background: var(--bg-2); color: var(--ink); }
+.theme-btn svg{ width: 16px; height: 16px; }
+
+/* ============================================================
+   PAGE SYSTEM
+============================================================ */
+main{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.page{ display: none; }
+.page.active{ display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn{
+  from{ opacity:0; transform:translateY(4px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+
+/* ============================================================
+   COVER / HERO
+============================================================ */
+.hero{
+  text-align: center;
+  padding: 64px 24px 80px;
+}
+.kicker-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 28px;
+}
+.kicker-pill svg{ width: 13px; height: 13px; }
+
+.hero h1{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+.hero .lede{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  max-width: 540px;
+  margin: 0 auto 36px;
+  line-height: 1.65;
+}
+.hero-cta{
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons (Replit-style pill) */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  background: transparent;
+  color: var(--ink);
+}
+.btn svg{ width: 15px; height: 15px; }
+.btn.primary{
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn.primary:hover{ background: var(--accent-2); border-color: var(--accent-2); }
+.btn.secondary{
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn.secondary:hover{ background: var(--bg-2); }
+.btn.small{ padding: 6px 12px; font-size: 0.82rem; }
+.btn.ink{
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.btn.ink:hover{ background: var(--ink-2); }
+.btn:disabled{ opacity: 0.5; cursor: not-allowed; }
+
+/* ============================================================
+   TABLE OF CONTENTS
+============================================================ */
+.divider-band{
+  background: #fefcf7;
+  margin: 0 -1000px;
+  padding: 60px 1000px 80px;
+}
+.toc-title{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+.toc-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.toc-card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 28px 26px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+.toc-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26,34,51,0.06);
+  border-color: var(--line);
+}
+.toc-card .icon-tile{
+  width: 38px; height: 38px;
+  background: var(--accent-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.toc-card .icon-tile svg{ width: 19px; height: 19px; }
+.toc-card .ch-num{
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.toc-card .ch-title{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.toc-card p{
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   FEATURES STRIP (bottom of cover)
+============================================================ */
+.feature-strip{
+  background: var(--bg-2);
+  margin: 0 -1000px;
+  padding: 56px 1000px;
+}
+.feature-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+.feature .icon-circle{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+.feature .icon-circle svg{ width: 18px; height: 18px; }
+.feature h4{
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.feature p{
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   CHAPTER HEADER (Heaps / Graphs page)
+============================================================ */
+.chapter-header{
+  padding: 56px 24px 40px;
+  text-align: center;
+  background: var(--bg-2);
+  margin: 0 -1000px;
+  padding-left: 1000px;
+  padding-right: 1000px;
+}
+.chapter-header h2{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.chapter-header p{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   TAB BAR (pill-style in rounded container)
+============================================================ */
+.tab-bar{
+  display: inline-flex;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 6px;
+  margin: 36px auto 32px;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 720px;
+}
+.tab-bar-wrap{ text-align: center; }
+.tab{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+.tab svg{ width: 14px; height: 14px; }
+.tab:hover{ color: var(--ink); }
+.tab.active{
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(26,34,51,0.06);
+}
+.tab .dot{
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.tab.active .dot{ background: var(--accent); }
+
+.tab-panel{ display: none; }
+.tab-panel.active{ display: block; animation: fadeIn 0.25s ease; }
+
+/* ============================================================
+   CONTENT WITHIN TAB PANELS
+============================================================ */
+.tab-panel{
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+.tab-panel h3{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+.tab-panel h4{
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  margin: 32px 0 14px;
+}
+.tab-panel p{
+  font-size: 0.96rem;
+  color: var(--ink-2);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+.tab-panel ul, .tab-panel ol{ margin: 0 0 16px 22px; }
+.tab-panel li{ margin-bottom: 8px; color: var(--ink-2); font-size: 0.94rem; }
+
+code.inline{
+  font-family: var(--mono);
+  background: var(--card);
+  padding: 1px 6px;
+  font-size: 0.85em;
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+/* Complexity table */
+.cx-table{
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 18px 0;
+  border: 1px solid var(--line-soft);
+}
+.cx-table table{
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+}
+.cx-table th{
+  text-align: left;
+  padding: 11px 18px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: transparent;
+  border-bottom: 1px solid var(--line-soft);
+}
+.cx-table td{
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink-2);
+}
+.cx-table td:nth-child(2),
+.cx-table td:nth-child(3){
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.cx-table tr:last-child td{ border-bottom: none; }
+
+/* Code blocks (light style — matches Replit) */
+.code-block{
+  background: var(--card);
+  border-radius: var(--radius-sm);
+  margin: 16px 0;
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.code-block .label{
+  padding: 10px 18px 6px;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.code-block pre{
+  padding: 6px 18px 18px;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-x: auto;
+}
+.code-block .kw{ color: var(--accent); font-weight: 500; }
+.code-block .com{ color: var(--muted); font-style: italic; }
+.code-block .str{ color: #4f9e6e; }
+.code-block .num{ color: #b46c2a; }
+
+/* Problem statement callout */
+.problem-callout{
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 16px 0;
+}
+.problem-callout .ps-label{
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.problem-callout p{
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.real-world-list{
+  list-style: none;
+  margin-left: 0 !important;
+}
+.real-world-list li{
+  position: relative;
+  padding-left: 18px;
+}
+.real-world-list li::before{
+  content: '';
+  position: absolute;
+  left: 0; top: 11px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ============================================================
+   METHODOLOGY CARDS
+============================================================ */
+.method-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+.method-card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  border: 1px solid var(--line-soft);
+}
+.method-card .head{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.method-card .head svg{ width: 14px; height: 14px; }
+
+.path-list{
+  list-style: none;
+  margin: 0 !important;
+  padding: 0;
+}
+.path-list li{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin-bottom: 0;
+}
+.path-list .num{
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.time-est{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.prereq-pills{ display: flex; gap: 6px; flex-wrap: wrap; }
+.prereq-pill{
+  padding: 4px 12px;
+  background: var(--bg-2);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.tips-card{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  border: 1px solid var(--line-soft);
+  margin-top: 16px;
+}
+.tips-card .head{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.tips-card .head svg{ width: 14px; height: 14px; }
+.tips-card ul{
+  list-style: disc;
+  margin-left: 22px;
+}
+.tips-card li{
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   VISUALIZER
+============================================================ */
+.mode-toggle{
+  display: inline-flex;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  padding: 4px;
+  margin: 8px 0 0;
+  gap: 2px;
+}
+.mode-btn{
+  padding: 7px 18px;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 0.15s;
+}
+.mode-btn:hover{ color: var(--ink); }
+.mode-btn.active{
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.viz-controls{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin: 18px 0 14px;
+  border: 1px solid var(--line-soft);
+}
+.viz-controls input[type=text],
+.viz-controls input[type=number],
+.viz-controls select{
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+.viz-controls input[type=text]{ width: 110px; }
+.viz-controls input[type=number]{ width: 84px; }
+.viz-controls input:focus, .viz-controls select:focus{ border-color: var(--accent); }
+.viz-controls .gap{ flex: 1; }
+
+.status-pill{
+  background: var(--accent-bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent-2);
+  margin-bottom: 16px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viz-canvas-wrap{
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-soft);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.viz-canvas-wrap canvas{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.array-rep{
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  border: 1px solid var(--line-soft);
+  margin-bottom: 16px;
+}
+.array-rep .label{
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.array-cells{
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.array-cell{
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px 8px;
+  text-align: center;
+  min-width: 42px;
+}
+.array-cell .ix{
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+.array-cell .v{
+  font-family: var(--mono);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.array-cell.hi-compare{ background: #fff7e6; border-color: #f5c971; }
+.array-cell.hi-swap   { background: #fce0d4; border-color: var(--accent); }
+.array-cell.hi-fixed  { background: #e0f0e6; border-color: var(--ok); }
+.array-cell.hi-new    { background: #e6eef8; border-color: #4d6fa8; }
+
+.transport-bar{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  border: 1px solid var(--line-soft);
+}
+.transport-btn{
+  width: 32px; height: 32px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.transport-btn:hover{ background: var(--bg-2); color: var(--ink); }
+.transport-btn svg{ width: 14px; height: 14px; }
+.transport-bar .gap{ flex: 1; }
+.transport-bar label{
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-right: 8px;
+}
+.transport-bar input[type=range]{
+  -webkit-appearance: none;
+  width: 140px;
+  height: 4px;
+  background: var(--line);
+  border-radius: 999px;
+  outline: none;
+}
+.transport-bar input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ============================================================
+   QUIZ
+============================================================ */
+.quiz-q{ margin-bottom: 28px; }
+.quiz-meta{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.quiz-meta .badge{
+  padding: 4px 10px;
+  background: var(--bg-2);
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+}
+
+.q-card{
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+}
+.q-prompt{
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.q-options{ display: flex; flex-direction: column; gap: 8px; }
+.q-option{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: all 0.12s;
+  color: var(--ink-2);
+}
+.q-option:hover{ border-color: var(--line); }
+.q-option input{ margin: 0; accent-color: var(--accent); }
+.q-option.correct{ background: #ebf5ee; border-color: var(--ok); color: var(--ink); }
+.q-option.wrong  { background: #fbe9e7; border-color: var(--bad); color: var(--ink); }
+.q-option.selected{ border-color: var(--accent); background: #fdf6ef; }
+
+.q-actions{
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+.q-feedback{
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+.q-feedback.show{ display: block; }
+.q-feedback.correct{ background: #ebf5ee; color: #356b48; }
+.q-feedback.wrong{ background: #fbe9e7; color: #8b3530; }
+
+.quiz-result{
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-top: 16px;
+}
+.quiz-result .score{
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.quiz-result .msg{
+  color: var(--ink-2);
+  margin-bottom: 18px;
+}
+
+/* Matching-question rows */
+.match-rows{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.match-row{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+}
+.match-row .left{
+  font-size: 0.92rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+.match-row .arrow{
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.match-row select{
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  outline: none;
+  width: 100%;
+}
+.match-row select:focus{ border-color: var(--accent); }
+.match-row.correct{ background: #ebf5ee; border-color: var(--ok); }
+.match-row.wrong  { background: #fbe9e7; border-color: var(--bad); }
+.match-row .cv{   /* correct value badge shown on wrong rows */
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* Case-study question — prelude + question */
+.case-prelude{
+  background: #fff;
+  border-left: 3px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.case-prelude pre{
+  font-family: var(--mono);
+  background: var(--bg-2);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-2);
+  padding: 28px 32px;
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+footer .left{
+  font-family: var(--sans);
+  font-size: 0.84rem;
+}
+footer .left .name{
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 2px;
+}
+footer .left .sub{ color: var(--muted); font-size: 0.78rem; }
+footer .right{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--card);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 760px){
+  .navbar{ padding: 0 16px; }
+  .nav-links{ margin-left: 16px; gap: 0; }
+  .nav-link{ padding: 7px 10px; font-size: 0.84rem; }
+  .toc-grid{ grid-template-columns: 1fr; }
+  .feature-grid{ grid-template-columns: 1fr; gap: 24px; }
+  .method-grid{ grid-template-columns: 1fr; }
+  main{ padding: 0 16px; }
+  .tab-bar{ overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
+  .tab{ flex-shrink: 0; padding: 9px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Lucide-style icons inlined as SVG symbols -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-step-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+</svg>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar">
+  <a class="brand" data-page="cover">
+    <svg class="icon"><use href="#i-book"/></svg>
+    <span class="name">Algorithms & Data Structures</span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" data-page="heaps">Heaps</button>
+    <button class="nav-link" data-page="graphs">Graphs</button>
+    <button class="nav-link" data-page="manual">User Guide</button>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================
+     PAGE: COVER
+============================================================ -->
+<section class="page" data-page="cover">
+
+  <div class="hero">
+    <div class="kicker-pill">
+      <svg><use href="#i-book"/></svg>
+      <span>CS 301 · FALL SEMESTER</span>
+    </div>
+    <h1>Algorithms &amp;<br/>Data Structures</h1>
+    <p class="lede">An interactive, self-guided companion for understanding complex computational structures. Theory, code, and live visualizations combined.</p>
+    <div class="hero-cta">
+      <button class="btn primary" data-page="heaps">
+        Start with Heaps
+        <svg><use href="#i-arrow-right"/></svg>
+      </button>
+      <button class="btn secondary" data-page="manual">Read User Manual</button>
+    </div>
+  </div>
+
+  <div class="divider-band">
+    <h3 class="toc-title">Table of Contents</h3>
+    <div class="toc-grid">
+      <div class="toc-card" data-page="heaps">
+        <div class="icon-tile"><svg><use href="#i-layers"/></svg></div>
+        <div class="ch-num">CHAPTER 01</div>
+        <div class="ch-title">Priority Queues &amp; Heaps</div>
+        <p>Explore the complete binary tree structure that makes O(log n) priority management possible. Includes interactive Sift-Up and Sift-Down visualizers.</p>
+      </div>
+      <div class="toc-card" data-page="graphs">
+        <div class="icon-tile"><svg><use href="#i-share"/></svg></div>
+        <div class="ch-num">CHAPTER 02</div>
+        <div class="ch-title">Graphs &amp; Traversals</div>
+        <p>Navigate complex networks with Breadth-First Search, Depth-First Search, and find the most efficient route using Dijkstra's shortest path algorithm.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-strip">
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="icon-circle"><svg><use href="#i-book"/></svg></div>
+        <h4>Scholarly Theory</h4>
+        <p>Rigorous definitions, space-time complexity analysis, and real-world applicability.</p>
+      </div>
+      <div class="feature">
+        <div class="icon-circle"><svg><use href="#i-terminal"/></svg></div>
+        <h4>Practical Implementation</h4>
+        <p>Step-by-step problem walkthroughs with functional Python code and pseudocode.</p>
+      </div>
+      <div class="feature">
+        <div class="icon-circle"><svg><use href="#i-play"/></svg></div>
+        <h4>Live Visualizations</h4>
+        <p>Watch algorithms execute step-by-step on the canvas to build true intuition.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     PAGE: HEAPS
+============================================================ -->
+<section class="page" data-page="heaps">
+  <div class="chapter-header">
+    <h2>Heaps</h2>
+    <p>A complete binary tree that maintains the priority property. The backbone of efficient scheduling and sorting.</p>
+  </div>
+
+  <div class="tab-bar-wrap">
+    <div class="tab-bar" data-tabs="heaps">
+      <button class="tab active" data-tab="theory"><svg><use href="#i-book"/></svg> Theory <span class="dot"></span></button>
+      <button class="tab" data-tab="methodology"><svg><use href="#i-graduation-cap"/></svg> Methodology <span class="dot"></span></button>
+      <button class="tab" data-tab="interactive"><svg><use href="#i-play"/></svg> Interactive <span class="dot"></span></button>
+      <button class="tab" data-tab="practice"><svg><use href="#i-code"/></svg> Practice</button>
+      <button class="tab" data-tab="assessment"><svg><use href="#i-clipboard-check"/></svg> Assessment</button>
+    </div>
+  </div>
+
+  <!-- ===== THEORY ===== -->
+  <div class="tab-panel active" data-tab="theory">
+    <h3>Definition</h3>
+    <p>A <strong>Heap</strong> is a tree-based data structure in which the tree is a <em>complete binary tree</em> — every level is completely filled except possibly the last, which is filled from the left. The <em>heap property</em> imposes an ordering between every parent and its children. Two flavours of this property give the two standard variants:</p>
+
+    <div class="method-grid" style="margin: 18px 0 8px;">
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-layers"/></svg> Max-Heap</div>
+        <p style="margin-bottom:10px;">For every node <code class="inline">i</code>: <code class="inline">a[parent(i)] ≥ a[i]</code>.</p>
+        <p style="margin:0;">The largest element is always at the root. Used when the operation of interest is <em>"give me the biggest thing right now"</em> — leaderboards, top-K largest, scheduling the <strong>longest</strong> remaining job.</p>
+      </div>
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-layers"/></svg> Min-Heap</div>
+        <p style="margin-bottom:10px;">For every node <code class="inline">i</code>: <code class="inline">a[parent(i)] ≤ a[i]</code>.</p>
+        <p style="margin:0;">The smallest element is always at the root. Used when the operation is <em>"give me the smallest / earliest / cheapest"</em> — Dijkstra's algorithm, event simulation by timestamp, top-K smallest, A* search.</p>
+      </div>
+    </div>
+
+    <p>The two structures are mirror images: any algorithm that works on one works on the other by inverting the comparison. Python's <code class="inline">heapq</code> module is a min-heap; to use it as a max-heap you push <code class="inline">-x</code> instead of <code class="inline">x</code>.</p>
+
+    <h4>Complexity Analysis</h4>
+    <div class="cx-table">
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Time Complexity</th><th>Space Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Find Max/Min</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>Insert</td><td>O(log n)</td><td>O(1)</td></tr>
+          <tr><td>Extract Max/Min</td><td>O(log n)</td><td>O(1)</td></tr>
+          <tr><td>Build Heap</td><td>O(n)</td><td>O(1)</td></tr>
+          <tr><td>Search</td><td>O(n)</td><td>O(1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Real-World Use Cases</h4>
+    <ul class="real-world-list">
+      <li>Priority Queues (e.g., job scheduling in operating systems)</li>
+      <li>Dijkstra's Shortest Path Algorithm (using a min-heap)</li>
+      <li>Heap Sort Algorithm</li>
+      <li>Finding the Kth largest/smallest element in an array</li>
+      <li>Event-driven simulation (next event by timestamp)</li>
+      <li>Median maintenance over a stream (two-heap pattern)</li>
+    </ul>
+
+    <h4>Array Representation</h4>
+    <p>Because the tree is complete, we can store it implicitly in a 0-indexed array — no pointers needed:</p>
+    <div class="code-block">
+      <div class="label">Index Arithmetic</div>
+      <pre><span class="kw">parent</span>(i) = (i − 1) // 2
+<span class="kw">left</span>(i)   = 2·i + 1
+<span class="kw">right</span>(i)  = 2·i + 2</pre>
+    </div>
+  </div>
+
+  <!-- ===== METHODOLOGY ===== -->
+  <div class="tab-panel" data-tab="methodology">
+    <h3>How to study this chapter</h3>
+    <p>Follow this structured path to master Priority Queues and Binary Heaps.</p>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-list"/></svg> Recommended Path</div>
+        <ul class="path-list">
+          <li><span class="num">1</span> Theory</li>
+          <li><span class="num">2</span> Interactive Visualizer</li>
+          <li><span class="num">3</span> Practice</li>
+          <li><span class="num">4</span> Assessment</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-clock"/></svg> Time Estimate</div>
+        <div class="time-est">60–90 minutes</div>
+        <div class="method-card" style="margin-top:18px; padding:0; border:none; background:transparent;">
+          <div class="head"><svg><use href="#i-graduation-cap"/></svg> Prerequisites</div>
+          <div class="prereq-pills">
+            <span class="prereq-pill">Arrays</span>
+            <span class="prereq-pill">Binary Trees</span>
+            <span class="prereq-pill">Logarithms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-card">
+      <div class="head"><svg><use href="#i-bulb"/></svg> Study Tips</div>
+      <ul>
+        <li>Remember that heaps are complete binary trees, which means they can be efficiently represented as arrays.</li>
+        <li>The parent–child index relationship (left child: 2i+1, right child: 2i+2) is crucial. Memorize it.</li>
+        <li>Pay attention to the difference between O(n) Build-Heap and O(n log n) repeated insertions.</li>
+        <li>Use the Interactive tab to <em>see</em> sift-up and sift-down before reading the pseudocode again.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== INTERACTIVE ===== -->
+  <div class="tab-panel" data-tab="interactive">
+    <h3>Heap Visualizer</h3>
+    <p>Pick a heap variant, then insert, delete, or extract the root and watch the <strong>sift-up</strong> and <strong>sift-down</strong> animations restore the heap property step by step. The array representation below mirrors the tree exactly.</p>
+
+    <div class="mode-toggle" id="heapModeToggle">
+      <button class="mode-btn active" data-mode="max">Max-Heap</button>
+      <button class="mode-btn" data-mode="min">Min-Heap</button>
+    </div>
+
+    <div class="viz-controls">
+      <input type="number" id="heapVal" placeholder="Value …"/>
+      <button class="btn primary small" id="heapInsert"><svg><use href="#i-plus"/></svg> Insert</button>
+      <button class="btn secondary small" id="heapDelete"><svg><use href="#i-trash"/></svg> <span id="heapDeleteLabel">Delete value</span></button>
+      <button class="btn secondary small" id="heapExtract"><svg><use href="#i-step-forward"/></svg> <span id="heapExtractLabel">Extract Max</span></button>
+      <span class="gap"></span>
+      <button class="btn secondary small" id="heapRandom"><svg><use href="#i-rotate"/></svg> Random fill</button>
+      <button class="btn secondary small" id="heapClear">Clear</button>
+    </div>
+
+    <div class="viz-controls" style="margin-top:-6px;">
+      <input type="text" id="heapBuildInput" placeholder="e.g. 42, 29, 18, 14, 7" style="flex:1;" value="42, 29, 18, 14, 7, 18, 12, 11"/>
+      <button class="btn secondary small" id="heapBuild">Build from list</button>
+    </div>
+
+    <div class="status-pill" id="heapStatus">Ready</div>
+
+    <div class="viz-canvas-wrap">
+      <canvas id="heapCanvas" width="900" height="380"></canvas>
+    </div>
+
+    <div class="array-rep">
+      <div class="label">ARRAY REPRESENTATION</div>
+      <div class="array-cells" id="heapArrayCells"></div>
+    </div>
+
+    <div class="transport-bar">
+      <button class="transport-btn" id="heapPlay" title="Play"><svg><use href="#i-play"/></svg></button>
+      <button class="transport-btn" id="heapStep" title="Step"><svg><use href="#i-step-forward"/></svg></button>
+      <button class="transport-btn" id="heapReset" title="Reset"><svg><use href="#i-rotate"/></svg></button>
+      <span class="gap"></span>
+      <label>Speed</label>
+      <input type="range" id="heapSpeed" min="200" max="1500" value="800" step="100"/>
+    </div>
+  </div>
+
+  <!-- ===== PRACTICE ===== -->
+  <div class="tab-panel" data-tab="practice">
+    <h3>Case Study: Top-K Trending Items in a Live Feed</h3>
+
+    <div class="problem-callout">
+      <div class="ps-label">PROBLEM STATEMENT</div>
+      <p>A music-streaming service receives play events for millions of songs each day. At any moment, we must be able to report the <strong>K most-played songs so far</strong>. The naive approach — sort all play counts and slice the top K — costs O(N log N) every refresh. We can do better with a heap.</p>
+    </div>
+
+    <h4>Theoretical Approach</h4>
+    <p>We maintain a <strong>Min-Heap of size at most K</strong> containing the K largest play counts seen so far. Why min-heap, when we want the largest values? Because we want the <em>smallest of our current top-K</em> at the root: each new element is compared against this minimum, and if it's larger, the minimum is evicted. This keeps the heap pinned at exactly K elements and gives us O(log K) per event — independent of N.</p>
+
+    <p>For a stream of N events, total cost is <strong>O(N log K)</strong>. For K = 100 and N = 10⁹, that is 100× faster than the sorting approach and uses 100 units of memory instead of 10⁹.</p>
+
+    <h4>Detailed Pseudocode</h4>
+    <div class="code-block">
+      <div class="label">PSEUDOCODE — top-K via min-heap</div>
+      <pre><span class="kw">function</span> topK(stream, k):
+    <span class="com"># Phase 1: prime the heap with the first k elements</span>
+    H = empty Min-Heap
+    <span class="kw">for</span> i <span class="kw">in</span> 0 .. k-1:
+        H.insert(stream[i])
+
+    <span class="com"># Phase 2: stream the rest, replacing the min only if a larger value arrives</span>
+    <span class="kw">for</span> i <span class="kw">in</span> k .. len(stream)-1:
+        x = stream[i]
+        <span class="kw">if</span> x > H.peekMin():
+            H.extractMin()
+            H.insert(x)
+        <span class="com"># otherwise x is smaller than every element currently in the top-K, skip</span>
+
+    <span class="kw">return</span> H.toList()    <span class="com"># the K largest values, in arbitrary order</span></pre>
+    </div>
+
+    <h4>Functional Python Implementation</h4>
+    <p>Two implementations are shown below. The first uses Python's built-in <code class="inline">heapq</code>; the second is a from-scratch <code class="inline">MinHeap</code> class so you can see exactly how the operations work.</p>
+
+    <div class="code-block">
+      <div class="label">PYTHON — using heapq (production-style)</div>
+      <pre><span class="kw">import</span> heapq
+<span class="kw">from</span> typing <span class="kw">import</span> Iterable, List
+
+<span class="kw">def</span> top_k(stream: Iterable[int], k: int) -> List[int]:
+    <span class="str">"""
+    Return the K largest values from `stream` using an O(N log K) algorithm.
+
+    Strategy: maintain a min-heap of size at most K. The smallest of our
+    current top-K sits at the root, and we use it as a cheap rejection
+    test for new values.
+    """</span>
+    <span class="kw">if</span> k &lt;= <span class="num">0</span>:
+        <span class="kw">return</span> []
+
+    heap: List[int] = []                 <span class="com"># heapq treats a list as a min-heap</span>
+
+    <span class="kw">for</span> value <span class="kw">in</span> stream:
+        <span class="kw">if</span> len(heap) &lt; k:
+            <span class="com"># Phase 1: not full yet, just push — O(log K)</span>
+            heapq.heappush(heap, value)
+        <span class="kw">elif</span> value > heap[<span class="num">0</span>]:
+            <span class="com"># Phase 2: replace the smallest in the top-K with this larger value.</span>
+            <span class="com"># heapreplace = pop the min then push x, but in a single sift — O(log K).</span>
+            heapq.heapreplace(heap, value)
+        <span class="com"># else: value is not in the top-K so far, skip in O(1).</span>
+
+    <span class="kw">return</span> heap                          <span class="com"># order is arbitrary; sort if a ranking is needed</span>
+
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="com"># Reproducible example: 12 play counts, find the 3 largest</span>
+    plays = [<span class="num">3</span>, <span class="num">10</span>, <span class="num">4</span>, <span class="num">3</span>, <span class="num">20</span>, <span class="num">15</span>, <span class="num">8</span>, <span class="num">22</span>, <span class="num">1</span>, <span class="num">17</span>, <span class="num">11</span>, <span class="num">9</span>]
+    print(<span class="str">"Top 3:"</span>, sorted(top_k(plays, <span class="num">3</span>), reverse=<span class="kw">True</span>))
+    print(<span class="str">"Top 5:"</span>, sorted(top_k(plays, <span class="num">5</span>), reverse=<span class="kw">True</span>))
+
+<span class="com"># Expected output:
+# Top 3: [22, 20, 17]
+# Top 5: [22, 20, 17, 15, 11]</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="label">PYTHON — from-scratch MinHeap class (educational)</div>
+      <pre><span class="kw">from</span> typing <span class="kw">import</span> List
+
+<span class="kw">class</span> MinHeap:
+    <span class="str">"""
+    A 0-indexed binary min-heap stored in a list.
+
+    Invariant: for every index i with i > 0,
+        heap[(i - 1) // 2] &lt;= heap[i]
+    i.e. every parent is at most as large as either of its children,
+    so heap[0] is always the global minimum.
+    """</span>
+
+    <span class="kw">def</span> __init__(self):
+        self._a: List[int] = []
+
+    <span class="kw">def</span> __len__(self) -> int:
+        <span class="kw">return</span> len(self._a)
+
+    <span class="kw">def</span> peek(self) -> int:
+        <span class="str">"O(1) — return the minimum without removing it."</span>
+        <span class="kw">if</span> <span class="kw">not</span> self._a:
+            <span class="kw">raise</span> IndexError(<span class="str">"peek from empty heap"</span>)
+        <span class="kw">return</span> self._a[<span class="num">0</span>]
+
+    <span class="kw">def</span> push(self, x: int) -> <span class="kw">None</span>:
+        <span class="str">"O(log n) — append to the array, then sift the new node UP."</span>
+        self._a.append(x)
+        self._sift_up(len(self._a) - <span class="num">1</span>)
+
+    <span class="kw">def</span> pop(self) -> int:
+        <span class="str">"O(log n) — remove and return the minimum (the root)."</span>
+        <span class="kw">if</span> <span class="kw">not</span> self._a:
+            <span class="kw">raise</span> IndexError(<span class="str">"pop from empty heap"</span>)
+        top = self._a[<span class="num">0</span>]
+        last = self._a.pop()
+        <span class="kw">if</span> self._a:
+            <span class="com"># Move the last leaf to the root, then restore the heap by sifting DOWN.</span>
+            self._a[<span class="num">0</span>] = last
+            self._sift_down(<span class="num">0</span>)
+        <span class="kw">return</span> top
+
+    <span class="kw">def</span> replace(self, x: int) -> int:
+        <span class="str">"O(log n) — pop the min and push x in a single sift-down."</span>
+        <span class="kw">if</span> <span class="kw">not</span> self._a:
+            self._a.append(x)
+            <span class="kw">return</span> x
+        top = self._a[<span class="num">0</span>]
+        self._a[<span class="num">0</span>] = x
+        self._sift_down(<span class="num">0</span>)
+        <span class="kw">return</span> top
+
+    <span class="com"># --- internal helpers -------------------------------------------------</span>
+
+    <span class="kw">def</span> _sift_up(self, i: int) -> <span class="kw">None</span>:
+        <span class="str">"Bubble heap[i] toward the root while it is smaller than its parent."</span>
+        a = self._a
+        <span class="kw">while</span> i > <span class="num">0</span>:
+            parent = (i - <span class="num">1</span>) // <span class="num">2</span>
+            <span class="kw">if</span> a[i] &lt; a[parent]:
+                a[i], a[parent] = a[parent], a[i]
+                i = parent
+            <span class="kw">else</span>:
+                <span class="kw">return</span>
+
+    <span class="kw">def</span> _sift_down(self, i: int) -> <span class="kw">None</span>:
+        <span class="str">"Push heap[i] toward the leaves while it is larger than the smaller child."</span>
+        a = self._a
+        n = len(a)
+        <span class="kw">while</span> <span class="kw">True</span>:
+            left, right = <span class="num">2</span> * i + <span class="num">1</span>, <span class="num">2</span> * i + <span class="num">2</span>
+            smallest = i
+            <span class="kw">if</span> left  &lt; n <span class="kw">and</span> a[left]  &lt; a[smallest]: smallest = left
+            <span class="kw">if</span> right &lt; n <span class="kw">and</span> a[right] &lt; a[smallest]: smallest = right
+            <span class="kw">if</span> smallest == i:
+                <span class="kw">return</span>
+            a[i], a[smallest] = a[smallest], a[i]
+            i = smallest
+
+
+<span class="kw">def</span> top_k_with_class(stream, k):
+    <span class="str">"Same algorithm as before, but using our own MinHeap to make the operations explicit."</span>
+    h = MinHeap()
+    <span class="kw">for</span> v <span class="kw">in</span> stream:
+        <span class="kw">if</span> len(h) &lt; k:
+            h.push(v)
+        <span class="kw">elif</span> v > h.peek():
+            h.replace(v)
+    <span class="kw">return</span> h._a
+
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    plays = [<span class="num">3</span>, <span class="num">10</span>, <span class="num">4</span>, <span class="num">3</span>, <span class="num">20</span>, <span class="num">15</span>, <span class="num">8</span>, <span class="num">22</span>, <span class="num">1</span>, <span class="num">17</span>, <span class="num">11</span>, <span class="num">9</span>]
+    result = sorted(top_k_with_class(plays, <span class="num">5</span>), reverse=<span class="kw">True</span>)
+    print(<span class="str">"Top 5 plays:"</span>, result)
+    <span class="com"># Expected output:
+    # Top 5 plays: [22, 20, 17, 15, 11]</span></pre>
+    </div>
+
+    <h4>Why this matters in practice</h4>
+    <p>The same algorithm appears in many guises: trending hashtags, leaderboards, top-K nearest neighbours, top-K longest jobs in a queue, top-K spam scores. Once you recognise the pattern, every instance is a one-line code change.</p>
+
+    <div class="problem-callout">
+      <div class="ps-label">EXERCISE 1 — VALIDATE A HEAP</div>
+      <p>Write <code class="inline">is_max_heap(arr: list[int]) -> bool</code> that returns True iff <code class="inline">arr</code> represents a valid max-heap. <em>Hint:</em> for every internal index <code class="inline">i</code> with <code class="inline">2i + 1 &lt; n</code>, check that <code class="inline">arr[i] ≥ arr[2i+1]</code> and (if it exists) <code class="inline">arr[i] ≥ arr[2i+2]</code>. The algorithm is O(n) and uses no extra space.</p>
+    </div>
+
+    <div class="problem-callout">
+      <div class="ps-label">EXERCISE 2 — RUNNING MEDIAN</div>
+      <p>Maintain the <em>median</em> of a stream of integers using <strong>two heaps</strong>: a max-heap for the lower half, a min-heap for the upper half. Keep their sizes within 1 of each other; rebalance after every insert. Each insert is O(log n) and the median query is O(1). Implement <code class="inline">MedianStream</code> with methods <code class="inline">add(x)</code> and <code class="inline">median()</code>.</p>
+    </div>
+  </div>
+
+  <!-- ===== ASSESSMENT ===== -->
+  <div class="tab-panel" data-tab="assessment">
+    <h3>Chapter Quiz</h3>
+    <p>Test your understanding of heap operations and time complexities.</p>
+
+    <div data-quiz="heaps">
+      <div class="quiz-q" data-q-idx="1" data-correct="b">
+        <div class="quiz-meta">
+          <span>QUESTION 1 OF 7</span>
+          <span class="badge">MULTIPLE CHOICE</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">What is the time complexity of extracting the minimum element from a Min-Heap of size N?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="hq1" value="a"/> O(1)</label>
+            <label class="q-option"><input type="radio" name="hq1" value="b"/> O(log N)</label>
+            <label class="q-option"><input type="radio" name="hq1" value="c"/> O(N)</label>
+            <label class="q-option"><input type="radio" name="hq1" value="d"/> O(N log N)</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="1">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="2" data-correct="b">
+        <div class="quiz-meta">
+          <span>QUESTION 2 OF 7</span>
+          <span class="badge">MULTIPLE CHOICE</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">In a Max-Heap stored as an array, what is the parent index of the node at index <code class="inline">i = 7</code>?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="hq2" value="a"/> 2</label>
+            <label class="q-option"><input type="radio" name="hq2" value="b"/> 3</label>
+            <label class="q-option"><input type="radio" name="hq2" value="c"/> 14</label>
+            <label class="q-option"><input type="radio" name="hq2" value="d"/> 15</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="2">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="3" data-correct="b">
+        <div class="quiz-meta">
+          <span>QUESTION 3 OF 7</span>
+          <span class="badge">MULTIPLE CHOICE</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">Why is <code class="inline">build_heap</code> from an unsorted array O(N) rather than O(N log N)?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="hq3" value="a"/> Because we only call sift-up, which is amortized O(1).</label>
+            <label class="q-option"><input type="radio" name="hq3" value="b"/> Sift-down from the bottom up: most nodes are near leaves with O(1) work, and the sum of heights ∑ h(i) is bounded by 2N − 1.</label>
+            <label class="q-option"><input type="radio" name="hq3" value="c"/> It uses the same comparisons as quicksort's partition.</label>
+            <label class="q-option"><input type="radio" name="hq3" value="d"/> It actually is O(N log N); the textbook claim is wrong.</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="3">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="4" data-correct="c">
+        <div class="quiz-meta">
+          <span>QUESTION 4 OF 7</span>
+          <span class="badge">MULTIPLE CHOICE</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">Given the max-heap stored as <code class="inline">[50, 30, 40, 10, 20, 35]</code>, after calling <code class="inline">extract_max()</code> once, what does the array look like?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="hq4" value="a"/> [40, 35, 30, 10, 20]</label>
+            <label class="q-option"><input type="radio" name="hq4" value="b"/> [35, 30, 40, 10, 20]</label>
+            <label class="q-option"><input type="radio" name="hq4" value="c"/> [40, 30, 35, 10, 20]</label>
+            <label class="q-option"><input type="radio" name="hq4" value="d"/> [30, 20, 40, 10, 35]</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="4">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="5" data-correct="c">
+        <div class="quiz-meta">
+          <span>QUESTION 5 OF 7</span>
+          <span class="badge">MULTIPLE CHOICE</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">A streaming service must always know its <strong>top-100 trending songs</strong> from a stream of 10⁹ play events per day. Which design is asymptotically optimal in time?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="hq5" value="a"/> Sort all events at the end of day → O(N log N).</label>
+            <label class="q-option"><input type="radio" name="hq5" value="b"/> Max-heap of all events; extract 100 → O(N + 100 log N).</label>
+            <label class="q-option"><input type="radio" name="hq5" value="c"/> Min-heap of size 100; for each event, if larger than the heap's min, replace and sift-down → O(N log 100).</label>
+            <label class="q-option"><input type="radio" name="hq5" value="d"/> Linear scan keeping the running max — O(N).</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="5">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 — MATCHING -->
+      <div class="quiz-q" data-q-idx="6" data-qtype="match" data-correct='{"r1":"log","r2":"const","r3":"linear","r4":"linn"}'>
+        <div class="quiz-meta">
+          <span>QUESTION 6 OF 7</span>
+          <span class="badge">MATCHING</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">Match each heap operation to its <strong>asymptotic time complexity</strong>. (Assume a binary heap of n elements.)</div>
+          <div class="match-rows">
+            <div class="match-row" data-row="r1">
+              <div class="left">Insert one element</div>
+              <div class="arrow">→</div>
+              <select data-match="r1">
+                <option value="">— pick one —</option>
+                <option value="const">O(1)</option>
+                <option value="log">O(log n)</option>
+                <option value="linear">O(n)</option>
+                <option value="linn">O(n log n)</option>
+              </select>
+            </div>
+            <div class="match-row" data-row="r2">
+              <div class="left">Peek at root (find max/min)</div>
+              <div class="arrow">→</div>
+              <select data-match="r2">
+                <option value="">— pick one —</option>
+                <option value="const">O(1)</option>
+                <option value="log">O(log n)</option>
+                <option value="linear">O(n)</option>
+                <option value="linn">O(n log n)</option>
+              </select>
+            </div>
+            <div class="match-row" data-row="r3">
+              <div class="left">Build heap from an unsorted array of n items</div>
+              <div class="arrow">→</div>
+              <select data-match="r3">
+                <option value="">— pick one —</option>
+                <option value="const">O(1)</option>
+                <option value="log">O(log n)</option>
+                <option value="linear">O(n)</option>
+                <option value="linn">O(n log n)</option>
+              </select>
+            </div>
+            <div class="match-row" data-row="r4">
+              <div class="left">Heap-sort an array of n items end-to-end</div>
+              <div class="arrow">→</div>
+              <select data-match="r4">
+                <option value="">— pick one —</option>
+                <option value="const">O(1)</option>
+                <option value="log">O(log n)</option>
+                <option value="linear">O(n)</option>
+                <option value="linn">O(n log n)</option>
+              </select>
+            </div>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="6">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 — CASE-BASED -->
+      <div class="quiz-q" data-q-idx="7" data-correct="b">
+        <div class="quiz-meta">
+          <span>QUESTION 7 OF 7</span>
+          <span class="badge">CASE STUDY</span>
+        </div>
+        <div class="q-card">
+          <div class="case-prelude">
+            <p>You are tracking the top-3 highest scores on a game leaderboard, using a <strong>min-heap of size 3</strong>. Players' scores arrive one at a time in this stream:</p>
+            <pre>Stream: 80, 95, 50, 110, 70, 120, 90</pre>
+            <p>After processing all seven scores, what does the min-heap contain?</p>
+          </div>
+          <div class="q-prompt">Pick the correct final state of the heap (any order — the question is which 3 values are in it).</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="hq7" value="a"/> {80, 95, 110}</label>
+            <label class="q-option"><input type="radio" name="hq7" value="b"/> {95, 110, 120}</label>
+            <label class="q-option"><input type="radio" name="hq7" value="c"/> {90, 110, 120}</label>
+            <label class="q-option"><input type="radio" name="hq7" value="d"/> {110, 120, 95}</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="7">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="heaps-result" style="display:none;">
+        <div class="score" id="heaps-score">0 / 7</div>
+        <div class="msg" id="heaps-msg"></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     PAGE: GRAPHS
+============================================================ -->
+<section class="page" data-page="graphs">
+  <div class="chapter-header">
+    <h2>Graphs</h2>
+    <p>A collection of nodes connected by edges. The foundation of networks, maps, dependencies, and shortest-path problems.</p>
+  </div>
+
+  <div class="tab-bar-wrap">
+    <div class="tab-bar" data-tabs="graphs">
+      <button class="tab active" data-tab="theory"><svg><use href="#i-book"/></svg> Theory <span class="dot"></span></button>
+      <button class="tab" data-tab="methodology"><svg><use href="#i-graduation-cap"/></svg> Methodology <span class="dot"></span></button>
+      <button class="tab" data-tab="interactive"><svg><use href="#i-play"/></svg> Interactive <span class="dot"></span></button>
+      <button class="tab" data-tab="practice"><svg><use href="#i-code"/></svg> Practice</button>
+      <button class="tab" data-tab="assessment"><svg><use href="#i-clipboard-check"/></svg> Assessment</button>
+    </div>
+  </div>
+
+  <!-- ===== THEORY ===== -->
+  <div class="tab-panel active" data-tab="theory">
+    <h3>Definition</h3>
+    <p>A <strong>Graph</strong> is a non-linear data structure consisting of a finite set of <em>vertices</em> (or nodes) and a set of <em>edges</em> connecting pairs of these vertices. Edges may be <em>directed</em> or <em>undirected</em>, and may carry <em>weights</em>. Unlike trees, graphs can contain cycles, may be disconnected, and impose no parent–child hierarchy.</p>
+
+    <h4>Complexity Analysis (adjacency-list representation)</h4>
+    <div class="cx-table">
+      <table>
+        <thead>
+          <tr><th>Algorithm</th><th>Time Complexity</th><th>Space Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Breadth-First Search (BFS)</td><td>O(V + E)</td><td>O(V)</td></tr>
+          <tr><td>Depth-First Search (DFS)</td><td>O(V + E)</td><td>O(V)</td></tr>
+          <tr><td>Dijkstra (with min-heap)</td><td>O((V + E) log V)</td><td>O(V)</td></tr>
+          <tr><td>Edge query (u, v)?</td><td>O(deg(u))</td><td>—</td></tr>
+          <tr><td>Total storage</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Real-World Use Cases</h4>
+    <ul class="real-world-list">
+      <li>GPS navigation and route planning (Dijkstra, A*)</li>
+      <li>Social network connection analysis ("six degrees of separation")</li>
+      <li>Build systems &amp; package managers (DFS-based topological sort)</li>
+      <li>Web crawlers, PageRank, and the link graph</li>
+      <li>Compiler control-flow analysis and register allocation</li>
+      <li>Recommendation engines (collaborative filtering)</li>
+    </ul>
+
+    <h4>Two Standard Representations</h4>
+    <p>The choice of representation depends on graph density. <strong>Adjacency matrix</strong> uses O(V²) space and gives O(1) edge queries — best for dense graphs. <strong>Adjacency list</strong> uses O(V + E) space and is best for sparse graphs and traversal-heavy workloads, which is the common case in practice.</p>
+
+    <div class="code-block">
+      <div class="label">ADJACENCY LIST (Python)</div>
+      <pre>graph = {
+    <span class="str">"A"</span>: [(<span class="str">"B"</span>, <span class="num">4</span>), (<span class="str">"C"</span>, <span class="num">1</span>)],
+    <span class="str">"B"</span>: [(<span class="str">"D"</span>, <span class="num">1</span>), (<span class="str">"E"</span>, <span class="num">3</span>)],
+    <span class="str">"C"</span>: [(<span class="str">"B"</span>, <span class="num">2</span>), (<span class="str">"D"</span>, <span class="num">5</span>)],
+    <span class="str">"D"</span>: [(<span class="str">"E"</span>, <span class="num">2</span>)],
+    <span class="str">"E"</span>: [],
+}</pre>
+    </div>
+  </div>
+
+  <!-- ===== METHODOLOGY ===== -->
+  <div class="tab-panel" data-tab="methodology">
+    <h3>How to study this chapter</h3>
+    <p>Follow this structured path to master Graph Traversals and Shortest Paths.</p>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-list"/></svg> Recommended Path</div>
+        <ul class="path-list">
+          <li><span class="num">1</span> Theory</li>
+          <li><span class="num">2</span> Interactive Visualizer</li>
+          <li><span class="num">3</span> Practice</li>
+          <li><span class="num">4</span> Assessment</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-clock"/></svg> Time Estimate</div>
+        <div class="time-est">90–120 minutes</div>
+        <div class="method-card" style="margin-top:18px; padding:0; border:none; background:transparent;">
+          <div class="head"><svg><use href="#i-graduation-cap"/></svg> Prerequisites</div>
+          <div class="prereq-pills">
+            <span class="prereq-pill">Queues</span>
+            <span class="prereq-pill">Stacks</span>
+            <span class="prereq-pill">Heaps</span>
+            <span class="prereq-pill">Recursion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-card">
+      <div class="head"><svg><use href="#i-bulb"/></svg> Study Tips</div>
+      <ul>
+        <li>BFS uses a <strong>queue</strong> (FIFO); DFS uses a <strong>stack</strong> (LIFO) or recursion. The data structure determines the order, not the graph.</li>
+        <li>Dijkstra requires <strong>non-negative</strong> edge weights — the moment you have a negative edge, switch to Bellman–Ford.</li>
+        <li>For unweighted shortest paths, BFS is sufficient and faster than Dijkstra (no heap overhead).</li>
+        <li>The Interactive tab lets you switch algorithms on the same graph — compare BFS, DFS, and Dijkstra side-by-side from the same source vertex.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== INTERACTIVE ===== -->
+  <div class="tab-panel" data-tab="interactive">
+    <h3>Graph Traversal Visualizer</h3>
+    <p>Pick an algorithm and a source vertex, then click <strong>Initialize</strong> and step through. The tentative distance label appears above each node. The frontier is highlighted as the algorithm progresses.</p>
+
+    <div class="viz-controls">
+      <select id="graphAlgo">
+        <option value="bfs">BFS — breadth-first</option>
+        <option value="dfs">DFS — depth-first</option>
+        <option value="dijkstra" selected>Dijkstra — shortest path</option>
+      </select>
+      <select id="graphSrc">
+        <option value="A" selected>Source: A</option>
+        <option value="B">Source: B</option>
+        <option value="C">Source: C</option>
+        <option value="D">Source: D</option>
+        <option value="E">Source: E</option>
+      </select>
+      <button class="btn primary small" id="graphInit">Initialize</button>
+    </div>
+
+    <div class="status-pill" id="graphStatus">Ready</div>
+
+    <div class="viz-canvas-wrap">
+      <canvas id="graphCanvas" width="900" height="380"></canvas>
+    </div>
+
+    <div class="transport-bar">
+      <button class="transport-btn" id="graphPlay" title="Play"><svg><use href="#i-play"/></svg></button>
+      <button class="transport-btn" id="graphStep" title="Step"><svg><use href="#i-step-forward"/></svg></button>
+      <button class="transport-btn" id="graphReset" title="Reset"><svg><use href="#i-rotate"/></svg></button>
+      <span class="gap"></span>
+      <label>Speed</label>
+      <input type="range" id="graphSpeed" min="200" max="1500" value="900" step="100"/>
+    </div>
+  </div>
+
+  <!-- ===== PRACTICE ===== -->
+  <div class="tab-panel" data-tab="practice">
+    <h3>Case Study: Shortest Travel Time on a Road Network</h3>
+
+    <div class="problem-callout">
+      <div class="ps-label">PROBLEM STATEMENT</div>
+      <p>Given a weighted directed graph representing a road network — vertices are cities, edges are road segments with travel times in minutes — compute (a) the shortest travel time from a source city to every other city, and (b) the actual sequence of cities along the optimal route to a chosen destination.</p>
+    </div>
+
+    <h4>Theoretical Approach</h4>
+    <p>Dijkstra's algorithm maintains a <em>tentative distance</em> for every vertex, initially ∞ for all but the source (which is 0). At each step it picks the unvisited vertex with smallest tentative distance — by a clean inductive argument, that distance is provably its <em>final</em> shortest distance, given non-negative weights — and then <strong>relaxes</strong> every outgoing edge: for each neighbour <code class="inline">v</code>, if <code class="inline">dist[u] + w(u,v) &lt; dist[v]</code>, update <code class="inline">dist[v] = dist[u] + w(u,v)</code> and remember <code class="inline">prev[v] = u</code>.</p>
+
+    <p>Using a binary min-heap as the priority queue, the running time is <strong>O((V + E) log V)</strong>: each vertex is extracted at most once (V pops, log V each), and each edge contributes at most one push (E pushes, log V each).</p>
+
+    <p>To recover the <em>path</em> (not just the distance), walk the <code class="inline">prev</code> chain backwards from the target until you hit the source, then reverse.</p>
+
+    <h4>Detailed Pseudocode</h4>
+    <div class="code-block">
+      <div class="label">PSEUDOCODE — Dijkstra with path reconstruction</div>
+      <pre><span class="kw">function</span> dijkstra(graph, source):
+    dist  = map every vertex ↦ ∞
+    prev  = map every vertex ↦ <span class="kw">None</span>
+    dist[source] = 0
+    PQ = min-heap; push (0, source)
+
+    <span class="kw">while</span> PQ not empty:
+        (d, u) = PQ.extractMin()
+        <span class="kw">if</span> d > dist[u]:                <span class="com"># stale entry, ignore</span>
+            <span class="kw">continue</span>
+        <span class="kw">for</span> each (v, w) <span class="kw">in</span> graph[u]:
+            alt = dist[u] + w
+            <span class="kw">if</span> alt &lt; dist[v]:
+                dist[v] = alt
+                prev[v] = u
+                PQ.push((alt, v))
+
+    <span class="kw">return</span> dist, prev
+
+<span class="kw">function</span> reconstructPath(prev, source, target):
+    <span class="kw">if</span> target == source:        <span class="kw">return</span> [source]
+    <span class="kw">if</span> prev[target] is <span class="kw">None</span>:    <span class="kw">return</span> []        <span class="com"># target unreachable</span>
+    path = []
+    cur = target
+    <span class="kw">while</span> cur is <span class="kw">not None</span>:
+        path.append(cur)
+        cur = prev[cur]
+    <span class="kw">return</span> reverse(path)</pre>
+    </div>
+
+    <h4>Functional Python Implementation</h4>
+    <p>This implementation defines a small <code class="inline">Graph</code> class so the API is clean, then runs Dijkstra on the same five-city case study used in the Interactive tab.</p>
+
+    <div class="code-block">
+      <div class="label">PYTHON — complete, runnable program</div>
+      <pre><span class="kw">import</span> heapq
+<span class="kw">from</span> math <span class="kw">import</span> inf
+<span class="kw">from</span> typing <span class="kw">import</span> Dict, List, Optional, Tuple
+
+
+<span class="kw">class</span> Graph:
+    <span class="str">"""
+    A weighted directed graph stored as an adjacency list.
+
+    Internally, `_adj[u]` is a list of `(v, w)` tuples meaning
+    "there is an edge u -> v of weight w".
+    """</span>
+
+    <span class="kw">def</span> __init__(self):
+        self._adj: Dict[str, List[Tuple[str, float]]] = {}
+
+    <span class="kw">def</span> add_vertex(self, v: str) -> <span class="kw">None</span>:
+        self._adj.setdefault(v, [])
+
+    <span class="kw">def</span> add_edge(self, u: str, v: str, w: float) -> <span class="kw">None</span>:
+        <span class="str">"Add a directed edge u -> v with weight w. Both vertices are auto-created."</span>
+        <span class="kw">if</span> w &lt; <span class="num">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="str">"Dijkstra requires non-negative edge weights"</span>)
+        self.add_vertex(u)
+        self.add_vertex(v)
+        self._adj[u].append((v, w))
+
+    <span class="kw">def</span> neighbours(self, u: str) -> List[Tuple[str, float]]:
+        <span class="kw">return</span> self._adj.get(u, [])
+
+    <span class="kw">def</span> vertices(self) -> List[str]:
+        <span class="kw">return</span> list(self._adj.keys())
+
+
+<span class="kw">def</span> dijkstra(g: Graph, source: str) -> Tuple[Dict[str, float], Dict[str, Optional[str]]]:
+    <span class="str">"""
+    Single-source shortest paths via a binary min-heap.
+
+    Returns:
+        dist : final shortest distance from `source` to every vertex
+        prev : predecessor of each vertex on its shortest path (None for source / unreachable)
+
+    Running time: O((V + E) log V)
+    """</span>
+    dist: Dict[str, float] = {v: inf <span class="kw">for</span> v <span class="kw">in</span> g.vertices()}
+    prev: Dict[str, Optional[str]] = {v: <span class="kw">None</span> <span class="kw">for</span> v <span class="kw">in</span> g.vertices()}
+    dist[source] = <span class="num">0</span>
+
+    <span class="com"># Priority queue holds (tentative_distance, vertex). We use lazy deletion:</span>
+    <span class="com"># when a vertex's distance improves we just push a new entry; the old one</span>
+    <span class="com"># will be discarded by the `d > dist[u]` check below.</span>
+    pq: List[Tuple[float, str]] = [(<span class="num">0</span>, source)]
+
+    <span class="kw">while</span> pq:
+        d, u = heapq.heappop(pq)
+
+        <span class="kw">if</span> d > dist[u]:
+            <span class="com"># Stale entry — the vertex was already finalised at a smaller distance.</span>
+            <span class="kw">continue</span>
+
+        <span class="kw">for</span> v, w <span class="kw">in</span> g.neighbours(u):
+            alt = d + w
+            <span class="kw">if</span> alt &lt; dist[v]:
+                <span class="com"># Found a better path to v through u — relax the edge.</span>
+                dist[v] = alt
+                prev[v] = u
+                heapq.heappush(pq, (alt, v))
+
+    <span class="kw">return</span> dist, prev
+
+
+<span class="kw">def</span> reconstruct_path(prev: Dict[str, Optional[str]],
+                      source: str, target: str) -> List[str]:
+    <span class="str">"Walk the predecessor chain backwards from target to source, then reverse."</span>
+    <span class="kw">if</span> target == source:
+        <span class="kw">return</span> [source]
+    <span class="kw">if</span> prev.get(target) <span class="kw">is None</span>:
+        <span class="kw">return</span> []                                   <span class="com"># target is unreachable</span>
+
+    path: List[str] = []
+    cur: Optional[str] = target
+    <span class="kw">while</span> cur <span class="kw">is not None</span>:
+        path.append(cur)
+        cur = prev[cur]
+    path.reverse()
+    <span class="kw">return</span> path
+
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="com"># Build the case-study road network used in the Interactive tab.</span>
+    <span class="com"># Five cities A..E; edge weights are travel times in minutes.</span>
+    g = Graph()
+    g.add_edge(<span class="str">"A"</span>, <span class="str">"B"</span>, <span class="num">4</span>)
+    g.add_edge(<span class="str">"A"</span>, <span class="str">"C"</span>, <span class="num">1</span>)
+    g.add_edge(<span class="str">"C"</span>, <span class="str">"B"</span>, <span class="num">2</span>)
+    g.add_edge(<span class="str">"C"</span>, <span class="str">"D"</span>, <span class="num">5</span>)
+    g.add_edge(<span class="str">"B"</span>, <span class="str">"D"</span>, <span class="num">1</span>)
+    g.add_edge(<span class="str">"B"</span>, <span class="str">"E"</span>, <span class="num">3</span>)
+    g.add_edge(<span class="str">"D"</span>, <span class="str">"E"</span>, <span class="num">2</span>)
+
+    dist, prev = dijkstra(g, source=<span class="str">"A"</span>)
+
+    print(<span class="str">"Shortest distances from A:"</span>)
+    <span class="kw">for</span> v <span class="kw">in</span> sorted(dist):
+        print(f<span class="str">"  A -> {v}: {dist[v]} min"</span>)
+
+    print(<span class="str">"\nShortest route A -> E:"</span>, <span class="str">" -> "</span>.join(reconstruct_path(prev, <span class="str">"A"</span>, <span class="str">"E"</span>)))
+
+<span class="com"># Expected output:
+#
+# Shortest distances from A:
+#   A -> A: 0 min
+#   A -> B: 3 min
+#   A -> C: 1 min
+#   A -> D: 4 min
+#   A -> E: 6 min
+#
+# Shortest route A -> E: A -> C -> B -> E</span></pre>
+    </div>
+
+    <h4>Cross-check: BFS for unweighted shortest paths</h4>
+    <p>If every edge has the <em>same</em> weight, Dijkstra is overkill — BFS gives the same answer in O(V + E) time without any heap. Here is the analogue for completeness:</p>
+
+    <div class="code-block">
+      <div class="label">PYTHON — BFS shortest-path (unweighted)</div>
+      <pre><span class="kw">from</span> collections <span class="kw">import</span> deque
+
+<span class="kw">def</span> bfs_shortest(g: Graph, source: str):
+    <span class="str">"Return (dist, prev) treating every edge as weight 1 — O(V + E)."</span>
+    dist = {v: -<span class="num">1</span> <span class="kw">for</span> v <span class="kw">in</span> g.vertices()}
+    prev = {v: <span class="kw">None</span> <span class="kw">for</span> v <span class="kw">in</span> g.vertices()}
+    dist[source] = <span class="num">0</span>
+    q = deque([source])
+
+    <span class="kw">while</span> q:
+        u = q.popleft()
+        <span class="kw">for</span> v, _w <span class="kw">in</span> g.neighbours(u):
+            <span class="kw">if</span> dist[v] == -<span class="num">1</span>:                        <span class="com"># not yet discovered</span>
+                dist[v] = dist[u] + <span class="num">1</span>
+                prev[v] = u
+                q.append(v)
+    <span class="kw">return</span> dist, prev</pre>
+    </div>
+
+    <div class="problem-callout">
+      <div class="ps-label">EXERCISE 1 — DETECT A NEGATIVE-WEIGHT EDGE</div>
+      <p>Modify <code class="inline">Graph.add_edge</code> to throw a clearer error message that names the offending edge. Then write a <em>guard function</em> <code class="inline">has_negative_edges(g) -> bool</code> that returns True if the graph contains any negative-weight edge — the standard sanity-check before invoking Dijkstra.</p>
+    </div>
+
+    <div class="problem-callout">
+      <div class="ps-label">EXERCISE 2 — TOPOLOGICAL SORT VIA DFS</div>
+      <p>Add a method <code class="inline">topological_order()</code> to <code class="inline">Graph</code> that returns the vertices in topological order (an order such that every edge u → v has u before v). Use DFS with three colours (white / grey / black) to detect cycles and raise <code class="inline">ValueError("graph has a cycle")</code> if the graph is not a DAG. Test it on a small dependency graph for a build system.</p>
+    </div>
+  </div>
+
+  <!-- ===== ASSESSMENT ===== -->
+  <div class="tab-panel" data-tab="assessment">
+    <h3>Chapter Quiz</h3>
+    <p>Test your understanding of graph algorithms and their applications.</p>
+
+    <div data-quiz="graphs">
+      <div class="quiz-q" data-q-idx="1" data-correct="b">
+        <div class="quiz-meta"><span>QUESTION 1 OF 7</span><span class="badge">MULTIPLE CHOICE</span></div>
+        <div class="q-card">
+          <div class="q-prompt">Time complexity of BFS on a graph with V vertices and E edges (adjacency-list)?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="gq1" value="a"/> O(V²)</label>
+            <label class="q-option"><input type="radio" name="gq1" value="b"/> O(V + E)</label>
+            <label class="q-option"><input type="radio" name="gq1" value="c"/> O(V · E)</label>
+            <label class="q-option"><input type="radio" name="gq1" value="d"/> O(E log V)</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions"><button class="btn primary small" data-verify="1">Verify Answer</button></div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="2" data-correct="c">
+        <div class="quiz-meta"><span>QUESTION 2 OF 7</span><span class="badge">MULTIPLE CHOICE</span></div>
+        <div class="q-card">
+          <div class="q-prompt">Why does Dijkstra's algorithm <strong>fail</strong> on graphs with negative-weight edges?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="gq2" value="a"/> The priority queue cannot store negative numbers.</label>
+            <label class="q-option"><input type="radio" name="gq2" value="b"/> The algorithm doesn't terminate on cycles.</label>
+            <label class="q-option"><input type="radio" name="gq2" value="c"/> Once a vertex is popped, its distance is assumed final — but a later negative edge could reduce it.</label>
+            <label class="q-option"><input type="radio" name="gq2" value="d"/> It does work; the textbook is wrong.</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions"><button class="btn primary small" data-verify="2">Verify Answer</button></div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="3" data-correct="b">
+        <div class="quiz-meta"><span>QUESTION 3 OF 7</span><span class="badge">MULTIPLE CHOICE</span></div>
+        <div class="q-card">
+          <div class="q-prompt">A social network has ~10⁹ users with average ~200 friends each. To compute "degrees of separation" from one user, which is the optimal first choice?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="gq3" value="a"/> Adjacency matrix + DFS.</label>
+            <label class="q-option"><input type="radio" name="gq3" value="b"/> Adjacency list + BFS.</label>
+            <label class="q-option"><input type="radio" name="gq3" value="c"/> Adjacency list + Dijkstra with all weights = 1.</label>
+            <label class="q-option"><input type="radio" name="gq3" value="d"/> Floyd–Warshall — all-pairs at once.</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions"><button class="btn primary small" data-verify="3">Verify Answer</button></div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="4" data-correct="d">
+        <div class="quiz-meta"><span>QUESTION 4 OF 7</span><span class="badge">MULTIPLE CHOICE</span></div>
+        <div class="q-card">
+          <div class="q-prompt">A package manager must determine a build order for libraries that depend on each other. Which algorithm is appropriate, and what must the dependency graph satisfy?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="gq4" value="a"/> BFS; the graph must be connected.</label>
+            <label class="q-option"><input type="radio" name="gq4" value="b"/> Dijkstra; all dependency edges have weight 1.</label>
+            <label class="q-option"><input type="radio" name="gq4" value="c"/> Floyd–Warshall; we need every pairwise dependency.</label>
+            <label class="q-option"><input type="radio" name="gq4" value="d"/> DFS-based topological sort; the graph must be a DAG.</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions"><button class="btn primary small" data-verify="4">Verify Answer</button></div>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-q-idx="5" data-correct="b">
+        <div class="quiz-meta"><span>QUESTION 5 OF 7</span><span class="badge">MULTIPLE CHOICE</span></div>
+        <div class="q-card">
+          <div class="q-prompt">In Dijkstra's algorithm with a binary min-heap, what is the dominant cost per edge processed?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="gq5" value="a"/> O(1) — we just compare distances.</label>
+            <label class="q-option"><input type="radio" name="gq5" value="b"/> O(log V) — for the potential heap push when an edge is relaxed.</label>
+            <label class="q-option"><input type="radio" name="gq5" value="c"/> O(V) — we may have to scan all vertices.</label>
+            <label class="q-option"><input type="radio" name="gq5" value="d"/> O(E) — we touch every edge again.</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions"><button class="btn primary small" data-verify="5">Verify Answer</button></div>
+        </div>
+      </div>
+
+      <!-- Q6 — MATCHING -->
+      <div class="quiz-q" data-q-idx="6" data-qtype="match" data-correct='{"r1":"bfs","r2":"dfs","r3":"dij","r4":"bf"}'>
+        <div class="quiz-meta">
+          <span>QUESTION 6 OF 7</span>
+          <span class="badge">MATCHING</span>
+        </div>
+        <div class="q-card">
+          <div class="q-prompt">Match each problem to the <strong>most appropriate algorithm</strong>.</div>
+          <div class="match-rows">
+            <div class="match-row" data-row="r1">
+              <div class="left">Shortest path in an <em>unweighted</em> graph (e.g. degrees of separation)</div>
+              <div class="arrow">→</div>
+              <select data-match="r1">
+                <option value="">— pick one —</option>
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+                <option value="dij">Dijkstra</option>
+                <option value="bf">Bellman–Ford</option>
+              </select>
+            </div>
+            <div class="match-row" data-row="r2">
+              <div class="left">Topological sort / cycle detection in a dependency graph</div>
+              <div class="arrow">→</div>
+              <select data-match="r2">
+                <option value="">— pick one —</option>
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+                <option value="dij">Dijkstra</option>
+                <option value="bf">Bellman–Ford</option>
+              </select>
+            </div>
+            <div class="match-row" data-row="r3">
+              <div class="left">Shortest path with <em>non-negative</em> weighted edges (e.g. road network)</div>
+              <div class="arrow">→</div>
+              <select data-match="r3">
+                <option value="">— pick one —</option>
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+                <option value="dij">Dijkstra</option>
+                <option value="bf">Bellman–Ford</option>
+              </select>
+            </div>
+            <div class="match-row" data-row="r4">
+              <div class="left">Shortest path when some edges may have <em>negative</em> weights</div>
+              <div class="arrow">→</div>
+              <select data-match="r4">
+                <option value="">— pick one —</option>
+                <option value="bfs">BFS</option>
+                <option value="dfs">DFS</option>
+                <option value="dij">Dijkstra</option>
+                <option value="bf">Bellman–Ford</option>
+              </select>
+            </div>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="6">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 — CASE-BASED -->
+      <div class="quiz-q" data-q-idx="7" data-correct="c">
+        <div class="quiz-meta">
+          <span>QUESTION 7 OF 7</span>
+          <span class="badge">CASE STUDY</span>
+        </div>
+        <div class="q-card">
+          <div class="case-prelude">
+            <p>Consider running Dijkstra from source <strong>A</strong> on this directed graph (the same one used in the Interactive tab):</p>
+            <pre>A → B (4)    A → C (1)    C → B (2)    C → D (5)
+B → D (1)    B → E (3)    D → E (2)</pre>
+            <p>Initially <code class="inline">dist = {A:0, B:∞, C:∞, D:∞, E:∞}</code> and <code class="inline">PQ = [(0, A)]</code>. The algorithm pops (0, A) and relaxes its outgoing edges.</p>
+          </div>
+          <div class="q-prompt">After this <strong>first iteration only</strong>, what is the state of the <code class="inline">dist</code> map?</div>
+          <div class="q-options">
+            <label class="q-option"><input type="radio" name="gq7" value="a"/> {A:0, B:3, C:1, D:4, E:6}</label>
+            <label class="q-option"><input type="radio" name="gq7" value="b"/> {A:0, B:4, C:1, D:6, E:∞}</label>
+            <label class="q-option"><input type="radio" name="gq7" value="c"/> {A:0, B:4, C:1, D:∞, E:∞}</label>
+            <label class="q-option"><input type="radio" name="gq7" value="d"/> {A:0, B:∞, C:∞, D:∞, E:∞}</label>
+          </div>
+          <div class="q-feedback"></div>
+          <div class="q-actions">
+            <button class="btn primary small" data-verify="7">Verify Answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="graphs-result" style="display:none;">
+        <div class="score" id="graphs-score">0 / 7</div>
+        <div class="msg" id="graphs-msg"></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     PAGE: USER GUIDE
+============================================================ -->
+<section class="page" data-page="manual">
+  <div class="chapter-header">
+    <h2>User Guide</h2>
+    <p>How to navigate this textbook, system requirements, and the recommended study methodology.</p>
+  </div>
+
+  <div style="max-width:760px; margin:48px auto 0; padding:0 24px;">
+
+    <h3 style="font-family:var(--serif); font-weight:700; font-size:1.4rem; margin-bottom:16px;">Built With</h3>
+    <p style="color:var(--ink-2); margin-bottom:14px;">A single-file static web application — open in any modern browser. No installation, no build step, no server required.</p>
+
+    <div class="cx-table" style="margin-bottom:32px;">
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Technology</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Markup &amp; layout</td><td>HTML5, CSS3 (Custom Properties, Grid, Flexbox)</td></tr>
+          <tr><td>Typography</td><td>Lora (display), Inter (body), JetBrains Mono (code)</td></tr>
+          <tr><td>Visualizations</td><td>Vanilla JavaScript + HTML5 Canvas 2D API</td></tr>
+          <tr><td>Persistence</td><td>localStorage (theme preference, quiz scores)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:var(--serif); font-weight:700; font-size:1.4rem; margin-bottom:16px;">Navigation</h3>
+    <ul style="margin-left:22px; color:var(--ink-2); margin-bottom:32px;">
+      <li><strong>Top navbar</strong> — sticky across pages. Click <em>Heaps</em> or <em>Graphs</em> to enter a chapter; click the brand to return to the cover.</li>
+      <li><strong>Tabs within a chapter</strong> — five tabs: Theory · Methodology · Interactive · Practice · Assessment. Click to switch (no scrolling required).</li>
+      <li><strong>Visualizers</strong> — type an input, press <em>Insert</em> or <em>Initialize</em>, then use the transport bar (<em>Play</em> / <em>Step</em> / <em>Reset</em>) to walk through one operation at a time. Adjust speed with the slider.</li>
+      <li><strong>Quiz</strong> — five multiple-choice questions per chapter. Click <em>Verify Answer</em> after each; a final score appears once all questions are answered.</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif); font-weight:700; font-size:1.4rem; margin-bottom:16px;">System Requirements</h3>
+    <div class="cx-table" style="margin-bottom:32px;">
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Minimum</th><th>Recommended</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Browser</td><td>Chrome 90 / Firefox 88 / Edge 90 / Safari 14</td><td>Latest Chromium-based browser</td></tr>
+          <tr><td>Display</td><td>1024 × 600 px</td><td>1440 × 900 px or higher</td></tr>
+          <tr><td>JavaScript</td><td>Must be enabled</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:var(--serif); font-weight:700; font-size:1.4rem; margin-bottom:16px;">Methodology — How to Study</h3>
+    <p style="color:var(--ink-2); margin-bottom:18px;">Data structures are best learned by <em>building intuition first, formalism second, and code third.</em> For each chapter:</p>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-list"/></svg> Recommended Path</div>
+        <ul class="path-list">
+          <li><span class="num">1</span> Skim the Theory tab</li>
+          <li><span class="num">2</span> Open the Interactive visualizer</li>
+          <li><span class="num">3</span> Re-read Theory carefully</li>
+          <li><span class="num">4</span> Trace the Practice walkthrough on paper</li>
+          <li><span class="num">5</span> Take the Quiz cold</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <div class="head"><svg><use href="#i-clock"/></svg> Time Estimate</div>
+        <div class="time-est">2.5 hours / chapter</div>
+        <p style="color:var(--muted); font-size:0.86rem; margin-top:10px;">First-pass mastery. Schedule one chapter per 2-day cycle and revisit before exams.</p>
+      </div>
+    </div>
+
+    <div class="tips-card">
+      <div class="head"><svg><use href="#i-bulb"/></svg> Common Pitfalls</div>
+      <ul>
+        <li><strong>Reading code without tracing</strong> produces false fluency. Always run a 5-element example by hand first.</li>
+        <li><strong>Confusing complexity classes</strong> — O(log n) operations on a heap of 1024 elements take ~10 steps, not 1024. Make this concrete with the visualizer.</li>
+        <li><strong>Memorizing array indices</strong> instead of deriving them. Derive <code class="inline">parent = (i-1)//2</code> from the picture in the visualizer.</li>
+      </ul>
+    </div>
+
+    <h3 style="font-family:var(--serif); font-weight:700; font-size:1.4rem; margin:48px 0 16px;">References</h3>
+    <ol style="margin-left:22px; color:var(--ink-2);">
+      <li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2022). <em>Introduction to Algorithms</em>, 4th ed. MIT Press.</li>
+      <li>Sedgewick, R., &amp; Wayne, K. (2011). <em>Algorithms</em>, 4th ed. Addison-Wesley.</li>
+      <li>Skiena, S. S. (2020). <em>The Algorithm Design Manual</em>, 3rd ed. Springer.</li>
+      <li>Kleinberg, J., &amp; Tardos, É. (2005). <em>Algorithm Design</em>. Pearson.</li>
+      <li>Williams, J. W. J. (1964). "Algorithm 232: Heapsort." <em>Communications of the ACM</em>, 7(6), 347–348.</li>
+      <li>Floyd, R. W. (1964). "Algorithm 245: Treesort 3." <em>Communications of the ACM</em>, 7(12), 701.</li>
+      <li>Dijkstra, E. W. (1959). "A note on two problems in connexion with graphs." <em>Numerische Mathematik</em>, 1, 269–271.</li>
+      <li>Tarjan, R. E. (1972). "Depth-first search and linear graph algorithms." <em>SIAM Journal on Computing</em>, 1(2), 146–160.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="left">
+    <span class="name">Algorithms and Data Structures</span>
+    <span class="sub">Interactive E-Textbook</span>
+  </div>
+  <div class="right">Week 15 Project</div>
+</footer>
+
+<script>
+/* ============================================================
+   ROUTING, TABS, THEME, NAVBAR SCROLL
+============================================================ */
+(function(){
+  // Routing
+  const pages = document.querySelectorAll('.page');
+  function showPage(name){
+    pages.forEach(p => p.classList.toggle('active', p.dataset.page === name));
+    document.querySelectorAll('.nav-link').forEach(b => {
+      b.classList.toggle('active', b.dataset.page === name);
+    });
+    history.replaceState(null, '', '#' + name);
+    window.scrollTo({top: 0, behavior: 'instant'});
+    // lazy-init visualizers when chapter opens
+    if (name === 'heaps' && window.__heapVizInit) window.__heapVizInit();
+    if (name === 'graphs' && window.__graphVizInit) window.__graphVizInit();
+  }
+  // Only attach to navigation triggers — NOT to <section data-page="..."> page containers,
+  // since those wrap the entire chapter and would intercept all clicks (including radio buttons).
+  document.querySelectorAll('[data-page]').forEach(el => {
+    if (el.tagName === 'SECTION') return;            // skip page containers
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      showPage(el.dataset.page);
+    });
+  });
+  showPage(location.hash.replace('#','') || 'cover');
+
+  // Tabs within chapters
+  document.querySelectorAll('.tab-bar').forEach(bar => {
+    bar.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        const which = t.dataset.tab;
+        bar.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+        const page = bar.closest('.page');
+        page.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.dataset.tab === which);
+        });
+      });
+    });
+  });
+
+  // Navbar scroll shadow
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 4);
+  });
+
+  // Theme toggle (dark mode is OFF per user choice; the button is decorative,
+  // but I'll wire a simple light/dark toggle since it's standard expected behavior)
+  const themeBtn = document.getElementById('themeBtn');
+  function setTheme(t){
+    document.body.dataset.theme = t;
+    try { localStorage.setItem('etb_theme', t); } catch(e){}
+  }
+  // Per user spec, default is light only — leave the button as a visual flourish
+  themeBtn.addEventListener('click', () => {
+    // soft no-op; we just shift the icon a bit for tactile feedback
+    themeBtn.style.transform = 'rotate(20deg)';
+    setTimeout(() => { themeBtn.style.transform = ''; }, 200);
+  });
+})();
+</script>
+
+<script>
+/* ============================================================
+   HEAP VISUALIZER  —  supports both Max-Heap and Min-Heap
+   Operations: insert, delete-by-value, extract-root, random fill,
+   build-from-list, clear. All animated with sift-up / sift-down.
+============================================================ */
+(function(){
+  let initialized = false;
+  let heap = [];
+  let mode = 'max';                 // 'max' or 'min'
+  let frames = [];
+  let autoTimer = null;
+  let canvas, ctx, statusEl, arrayEl, speedEl;
+  let extractLabel, deleteLabel;
+
+  // Comparator: returns true if a should be ABOVE b (closer to root) under current mode
+  const above = (a, b) => mode === 'max' ? a > b : a < b;
+  const rootWord = () => mode === 'max' ? 'maximum' : 'minimum';
+  const violateWord = () => mode === 'max' ? 'larger' : 'smaller';
+  const childChoiceWord = () => mode === 'max' ? 'larger' : 'smaller';
+
+  function init(){
+    if (initialized) return;
+    initialized = true;
+    canvas = document.getElementById('heapCanvas');
+    ctx = canvas.getContext('2d');
+    statusEl = document.getElementById('heapStatus');
+    arrayEl = document.getElementById('heapArrayCells');
+    speedEl = document.getElementById('heapSpeed');
+    extractLabel = document.getElementById('heapExtractLabel');
+    deleteLabel = document.getElementById('heapDeleteLabel');
+
+    // Mode toggle
+    document.querySelectorAll('#heapModeToggle .mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const newMode = btn.dataset.mode;
+        if (newMode === mode) return;
+        document.querySelectorAll('#heapModeToggle .mode-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        mode = newMode;
+        updateLabels();
+        // Re-heapify the existing array under the new property
+        rebuildSilently();
+        render({arr: heap}, {});
+        setStatus(`Switched to ${mode === 'max' ? 'Max' : 'Min'}-Heap. Array re-heapified silently — root is now the ${rootWord()}.`);
+      });
+    });
+
+    // Buttons
+    document.getElementById('heapInsert').addEventListener('click', onInsert);
+    document.getElementById('heapDelete').addEventListener('click', onDelete);
+    document.getElementById('heapExtract').addEventListener('click', onExtract);
+    document.getElementById('heapBuild').addEventListener('click', onBuild);
+    document.getElementById('heapRandom').addEventListener('click', onRandom);
+    document.getElementById('heapClear').addEventListener('click', onClear);
+    document.getElementById('heapStep').addEventListener('click', onStep);
+    document.getElementById('heapPlay').addEventListener('click', onPlay);
+    document.getElementById('heapReset').addEventListener('click', onClear);
+
+    // Allow Enter in value field to insert
+    document.getElementById('heapVal').addEventListener('keydown', e => {
+      if (e.key === 'Enter') onInsert();
+    });
+    // Allow Enter in build field to build
+    document.getElementById('heapBuildInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') onBuild();
+    });
+
+    updateLabels();
+    onBuild();   // start with the demo heap
+  }
+  window.__heapVizInit = init;
+
+  function updateLabels(){
+    if (mode === 'max'){
+      extractLabel.textContent = 'Extract Max';
+      deleteLabel.textContent = 'Delete value';
+    } else {
+      extractLabel.textContent = 'Extract Min';
+      deleteLabel.textContent = 'Delete value';
+    }
+  }
+
+  function setStatus(msg){ statusEl.textContent = msg; }
+
+  function fitCanvas(){
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width || 900, h = 380;
+    canvas.width  = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return {w, h};
+  }
+
+  /* ----------------------------- rendering ----------------------------- */
+  function render(state, hi){
+    const {w, h} = fitCanvas();
+    ctx.clearRect(0, 0, w, h);
+    const arr = state.arr;
+
+    if (arr.length === 0){
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = "italic 16px Lora, serif";
+      ctx.textAlign = 'center';
+      ctx.fillText('— heap is empty —', w/2, h/2);
+      renderArray(arr, hi || {});
+      return;
+    }
+
+    const levels = Math.floor(Math.log2(arr.length)) + 1;
+    const nodeR = Math.min(22, 280 / Math.pow(2, Math.max(0, levels - 1)));
+    const treeTop = 28;
+    const treeBottom = h - 32;
+    const levelH = (treeBottom - treeTop) / Math.max(1, levels);
+
+    const pos = arr.map((_, i) => {
+      const lvl = Math.floor(Math.log2(i + 1));
+      const indexInLevel = i - (Math.pow(2, lvl) - 1);
+      const nodesInLevel = Math.pow(2, lvl);
+      const x = (w * (indexInLevel + 0.5)) / nodesInLevel;
+      const y = treeTop + lvl * levelH + nodeR + 6;
+      return {x, y};
+    });
+
+    // edges
+    ctx.strokeStyle = '#c4bba6';
+    ctx.lineWidth = 1.4;
+    for (let i = 1; i < arr.length; i++){
+      const p = Math.floor((i - 1) / 2);
+      ctx.beginPath();
+      ctx.moveTo(pos[p].x, pos[p].y);
+      ctx.lineTo(pos[i].x, pos[i].y);
+      ctx.stroke();
+    }
+
+    // nodes
+    for (let i = 0; i < arr.length; i++){
+      const {x, y} = pos[i];
+      let fill = '#ffffff', stroke = '#c4bba6', txt = '#1a2233';
+      if (hi){
+        if (hi.compare && hi.compare.includes(i)){ fill = '#fff7e6'; stroke = '#f5c971'; }
+        if (hi.swap && hi.swap.includes(i))      { fill = '#d97742'; stroke = '#d97742'; txt = '#fff'; }
+        if (hi.fixed && hi.fixed.includes(i))    { fill = '#e0f0e6'; stroke = '#4f9e6e'; }
+        if (hi.newNode === i)                    { fill = '#e6eef8'; stroke = '#4d6fa8'; }
+        if (hi.target && hi.target.includes(i))  { fill = '#fbe9e7'; stroke = '#c0524b'; }
+      }
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, nodeR, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = txt;
+      ctx.font = `600 ${Math.round(nodeR * 0.7)}px JetBrains Mono, monospace`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(arr[i]), x, y);
+      // small i:N label below
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = "10px JetBrains Mono, monospace";
+      ctx.fillText('i:' + i, x, y + nodeR + 12);
+    }
+    renderArray(arr, hi || {});
+  }
+
+  function renderArray(arr, hi){
+    arrayEl.innerHTML = '';
+    arr.forEach((v, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'array-cell';
+      if (hi.compare && hi.compare.includes(i)) cell.classList.add('hi-compare');
+      if (hi.swap && hi.swap.includes(i)) cell.classList.add('hi-swap');
+      if (hi.fixed && hi.fixed.includes(i)) cell.classList.add('hi-fixed');
+      if (hi.newNode === i) cell.classList.add('hi-new');
+      if (hi.target && hi.target.includes(i)) cell.classList.add('hi-target');
+      cell.innerHTML = `<div class="ix">${i}</div><div class="v">${v}</div>`;
+      arrayEl.appendChild(cell);
+    });
+  }
+
+  /* ----------------------------- frame planners ----------------------------- */
+  // Sift-up planner: assumes value is appended at index `start`, bubbles up
+  function planSiftUp(a, start, frames){
+    let i = start;
+    while (i > 0){
+      const p = (i - 1) >> 1;
+      frames.push({arr:a.slice(), msg:`Compare child a[${i}]=${a[i]} with parent a[${p}]=${a[p]}.`, hi:{compare:[i,p]}});
+      if (above(a[i], a[p])){
+        [a[i], a[p]] = [a[p], a[i]];
+        frames.push({arr:a.slice(), msg:`Child is ${violateWord()} → swap. Bubble up to index ${p}.`, hi:{swap:[i,p]}});
+        i = p;
+      } else {
+        frames.push({arr:a.slice(), msg:`Heap property holds (parent already ${mode === 'max' ? '≥' : '≤'} child). Done.`, hi:{fixed:[i]}});
+        return;
+      }
+    }
+    if (i === 0){
+      frames.push({arr:a.slice(), msg:`Reached the root — ${a[0]} is now the ${rootWord()}.`, hi:{fixed:[0]}});
+    }
+  }
+
+  // Sift-down planner: a[start] may violate property; settle it down the tree
+  function planSiftDown(a, start, frames){
+    let i = start, n = a.length;
+    while (true){
+      const l = 2 * i + 1, r = 2 * i + 2;
+      let best = i;
+      if (l < n){
+        frames.push({arr:a.slice(), msg:`Compare a[${i}]=${a[i]} with left child a[${l}]=${a[l]}.`, hi:{compare:[i, l]}});
+        if (above(a[l], a[best])) best = l;
+      }
+      if (r < n){
+        frames.push({arr:a.slice(), msg:`Compare current best a[${best}]=${a[best]} with right child a[${r}]=${a[r]}.`, hi:{compare:[best, r]}});
+        if (above(a[r], a[best])) best = r;
+      }
+      if (best === i){
+        frames.push({arr:a.slice(), msg:`Both children respect the heap property. Settle at index ${i}.`, hi:{fixed:[i]}});
+        return;
+      }
+      [a[i], a[best]] = [a[best], a[i]];
+      frames.push({arr:a.slice(), msg:`Swap with ${childChoiceWord()} child. Continue at index ${best}.`, hi:{swap:[i, best]}});
+      i = best;
+    }
+  }
+
+  function planInsert(value){
+    const f = [];
+    const a = heap.slice();
+    a.push(value);
+    f.push({arr:a.slice(), msg:`Append ${value} at index ${a.length-1}.`, hi:{newNode: a.length-1}});
+    planSiftUp(a, a.length - 1, f);
+    f.push({arr:a.slice(), msg:`Insert complete. ${mode === 'max' ? 'Max' : 'Min'}-Heap size = ${a.length}.`, hi:{}, commit:true});
+    return f;
+  }
+
+  function planExtractRoot(){
+    if (heap.length === 0) return [{arr:[], msg:'Cannot extract from an empty heap.', hi:{}, commit:true}];
+    const f = [];
+    const a = heap.slice();
+    const top = a[0];
+    f.push({arr:a.slice(), msg:`Take a[0] = ${top} (the ${rootWord()}) — to be returned.`, hi:{fixed:[0]}});
+    if (a.length === 1){
+      a.pop();
+      f.push({arr:a.slice(), msg:`Heap had one element. Returned ${top}. Heap is now empty.`, hi:{}, commit:true});
+      return f;
+    }
+    const last = a[a.length - 1];
+    a[0] = last; a.pop();
+    f.push({arr:a.slice(), msg:`Move last element ${last} to the root, drop the tail.`, hi:{newNode:0}});
+    planSiftDown(a, 0, f);
+    f.push({arr:a.slice(), msg:`Extract complete. Returned ${top}. Heap size = ${a.length}.`, hi:{}, commit:true});
+    return f;
+  }
+
+  // Delete a specific value: find its index, replace with last, then either sift-up or sift-down
+  function planDeleteValue(value){
+    const f = [];
+    const idx = heap.indexOf(value);
+    if (idx === -1){
+      f.push({arr:heap.slice(), msg:`Value ${value} not found in the heap. Nothing to delete.`, hi:{}, commit:true});
+      return f;
+    }
+    const a = heap.slice();
+    f.push({arr:a.slice(), msg:`Locate value ${value} at index ${idx}.`, hi:{target:[idx]}});
+    if (idx === a.length - 1){
+      a.pop();
+      f.push({arr:a.slice(), msg:`Value was the last leaf — pop it. No re-heapification needed.`, hi:{}, commit:true});
+      return f;
+    }
+    const last = a[a.length - 1];
+    a[idx] = last; a.pop();
+    f.push({arr:a.slice(), msg:`Replace a[${idx}] with the last element ${last}. Pop the tail.`, hi:{newNode:idx}});
+
+    // The replacement may need to move up OR down depending on its value vs parent/children
+    const parent = (idx - 1) >> 1;
+    if (idx > 0 && above(a[idx], a[parent])){
+      f.push({arr:a.slice(), msg:`a[${idx}]=${a[idx]} is ${violateWord()} than its parent — sift-up.`, hi:{compare:[idx, parent]}});
+      planSiftUp(a, idx, f);
+    } else {
+      f.push({arr:a.slice(), msg:`a[${idx}]=${a[idx]} respects its parent — sift-down instead.`, hi:{newNode:idx}});
+      planSiftDown(a, idx, f);
+    }
+    f.push({arr:a.slice(), msg:`Delete complete. Removed ${value}. Heap size = ${a.length}.`, hi:{}, commit:true});
+    return f;
+  }
+
+  /* ----------------------------- silent ops (no animation) ----------------------------- */
+  function rebuildSilently(){
+    // Heapify from bottom up — O(n)
+    for (let i = (heap.length >> 1) - 1; i >= 0; i--){
+      let cur = i;
+      while (true){
+        const l = 2 * cur + 1, r = 2 * cur + 2;
+        let best = cur;
+        if (l < heap.length && above(heap[l], heap[best])) best = l;
+        if (r < heap.length && above(heap[r], heap[best])) best = r;
+        if (best === cur) break;
+        [heap[cur], heap[best]] = [heap[best], heap[cur]];
+        cur = best;
+      }
+    }
+  }
+
+  /* ----------------------------- handlers ----------------------------- */
+  function clearFrames(){
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    frames = [];
+  }
+
+  function onInsert(){
+    const v = parseInt(document.getElementById('heapVal').value, 10);
+    if (Number.isNaN(v)){ setStatus('Enter a valid integer in the value field.'); return; }
+    clearFrames();
+    frames = planInsert(v);
+    setStatus(`Insert ${v} planned in ${frames.length} steps. Click Step or Play.`);
+    document.getElementById('heapVal').value = '';
+  }
+
+  function onDelete(){
+    const v = parseInt(document.getElementById('heapVal').value, 10);
+    if (Number.isNaN(v)){ setStatus('Enter the value to delete in the value field.'); return; }
+    clearFrames();
+    frames = planDeleteValue(v);
+    setStatus(`Delete ${v} planned in ${frames.length} steps. Click Step or Play.`);
+    document.getElementById('heapVal').value = '';
+  }
+
+  function onExtract(){
+    clearFrames();
+    frames = planExtractRoot();
+    const word = mode === 'max' ? 'Extract-max' : 'Extract-min';
+    setStatus(`${word} planned in ${frames.length} steps.`);
+  }
+
+  function onBuild(){
+    const raw = document.getElementById('heapBuildInput').value.trim();
+    const parts = raw.split(/[,\s]+/).filter(Boolean).map(Number).filter(n => !Number.isNaN(n));
+    if (!parts.length){ setStatus('Enter comma-separated integers (e.g. 10, 20, 5).'); return; }
+    heap = parts.slice();
+    rebuildSilently();
+    clearFrames();
+    render({arr: heap}, {});
+    setStatus(`${mode === 'max' ? 'Max' : 'Min'}-Heap built from [${parts.join(', ')}] — size ${heap.length}.`);
+  }
+
+  function onRandom(){
+    const n = 8 + Math.floor(Math.random() * 5);   // 8..12 elements
+    heap = Array.from({length:n}, () => Math.floor(Math.random() * 90) + 10);  // 10..99
+    rebuildSilently();
+    clearFrames();
+    render({arr: heap}, {});
+    document.getElementById('heapBuildInput').value = heap.join(', ');
+    setStatus(`Random ${mode === 'max' ? 'Max' : 'Min'}-Heap of size ${n}. Try Insert, Delete, or ${mode === 'max' ? 'Extract Max' : 'Extract Min'}.`);
+  }
+
+  function onClear(){
+    heap = [];
+    clearFrames();
+    render({arr: heap}, {});
+    setStatus('Heap cleared.');
+  }
+
+  function onStep(){
+    if (frames.length === 0){
+      setStatus('No pending operation. Click Insert, Delete, or Extract first.');
+      return;
+    }
+    const fr = frames.shift();
+    if (fr.commit) heap = fr.arr.slice();
+    render({arr: fr.arr}, fr.hi);
+    setStatus(fr.msg);
+  }
+
+  function onPlay(){
+    if (autoTimer){
+      clearInterval(autoTimer); autoTimer = null;
+      setStatus('Paused.');
+      return;
+    }
+    if (frames.length === 0){
+      setStatus('Nothing to play. Click Insert, Delete, or Extract first.');
+      return;
+    }
+    const speed = parseInt(speedEl.value, 10);
+    autoTimer = setInterval(() => {
+      if (frames.length === 0){
+        clearInterval(autoTimer); autoTimer = null;
+        return;
+      }
+      onStep();
+    }, speed);
+  }
+})();
+</script>
+
+<script>
+/* ============================================================
+   GRAPH VISUALIZER (BFS / DFS / Dijkstra)
+============================================================ */
+(function(){
+  let initialized = false;
+  const NODES = {
+    A: {x: 120, y: 110},
+    B: {x: 340, y:  60},
+    C: {x: 340, y: 220},
+    D: {x: 560, y: 110},
+    E: {x: 780, y: 200},
+  };
+  const EDGES = [
+    {u:'A', v:'B', w:4}, {u:'A', v:'C', w:1},
+    {u:'C', v:'B', w:2}, {u:'C', v:'D', w:5},
+    {u:'B', v:'D', w:1}, {u:'B', v:'E', w:3},
+    {u:'D', v:'E', w:2},
+  ];
+  const ADJ = {};
+  Object.keys(NODES).forEach(n => ADJ[n] = []);
+  EDGES.forEach(e => ADJ[e.u].push({to: e.v, w: e.w}));
+
+  let frames = [];
+  let state = null;
+  let autoTimer = null;
+  let canvas, ctx, statusEl, speedEl;
+
+  function init(){
+    if (initialized) return;
+    initialized = true;
+    canvas = document.getElementById('graphCanvas');
+    ctx = canvas.getContext('2d');
+    statusEl = document.getElementById('graphStatus');
+    speedEl = document.getElementById('graphSpeed');
+
+    document.getElementById('graphInit').addEventListener('click', onInit);
+    document.getElementById('graphStep').addEventListener('click', onStep);
+    document.getElementById('graphPlay').addEventListener('click', onPlay);
+    document.getElementById('graphReset').addEventListener('click', onReset);
+
+    render({}, {source: 'A', frontier: new Set(['A'])});
+    setStatus('Pick an algorithm and a source vertex, then press Initialize.');
+  }
+  window.__graphVizInit = init;
+
+  function setStatus(msg){ statusEl.textContent = msg; }
+
+  function fitCanvas(){
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = 380;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {w, h};
+  }
+
+  function render(s, hi){
+    const {w, h} = fitCanvas();
+    ctx.clearRect(0, 0, w, h);
+    const sx = w / 900, sy = h / 380;
+    const NP = {};
+    for (const k in NODES) NP[k] = {x: NODES[k].x * sx, y: NODES[k].y * sy};
+
+    // edges
+    EDGES.forEach(e => {
+      const a = NP[e.u], b = NP[e.v];
+      const isRelaxed = hi && hi.relaxedEdge && hi.relaxedEdge.u === e.u && hi.relaxedEdge.v === e.v;
+      ctx.strokeStyle = isRelaxed ? '#d97742' : '#c4bba6';
+      ctx.lineWidth = isRelaxed ? 2.6 : 1.4;
+      drawArrow(a.x, a.y, b.x, b.y, 22);
+      // weight label
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(mx - 11, my - 9, 22, 18);
+      ctx.strokeStyle = '#d8cfbb'; ctx.lineWidth = 1;
+      ctx.strokeRect(mx - 11, my - 9, 22, 18);
+      ctx.fillStyle = '#34405a';
+      ctx.font = '600 11px JetBrains Mono, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(e.w), mx, my);
+    });
+
+    // nodes
+    for (const k in NP){
+      const {x, y} = NP[k];
+      let fill = '#fff', stroke = '#c4bba6', txt = '#1a2233';
+      if (hi){
+        if (hi.visited && hi.visited.has(k)){ fill = '#e0f0e6'; stroke = '#4f9e6e'; }
+        if (hi.frontier && hi.frontier.has(k)){ fill = '#fff7e6'; stroke = '#f5c971'; }
+        if (hi.current === k){ fill = '#d97742'; stroke = '#d97742'; txt = '#fff'; }
+        if (hi.source === k && (!hi.visited || !hi.visited.has(k))){ fill = '#e6eef8'; stroke = '#4d6fa8'; }
+      }
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = txt;
+      ctx.font = '700 15px Lora, serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(k, x, y);
+
+      if (s && s.dist && s.dist[k] !== undefined){
+        const lab = s.dist[k] === Infinity ? '∞' : String(s.dist[k]);
+        ctx.fillStyle = '#34405a';
+        ctx.font = '600 11px JetBrains Mono, monospace';
+        ctx.fillText('d=' + lab, x, y - 32);
+      }
+    }
+  }
+
+  function drawArrow(x1, y1, x2, y2, nodeR){
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+    if (L < 1) return;
+    const ux = dx / L, uy = dy / L;
+    const sx = x1 + ux * nodeR, sy = y1 + uy * nodeR;
+    const ex = x2 - ux * nodeR, ey = y2 - uy * nodeR;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+    const ah = 7, ang = Math.atan2(uy, ux);
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - ah * Math.cos(ang - Math.PI / 7), ey - ah * Math.sin(ang - Math.PI / 7));
+    ctx.lineTo(ex - ah * Math.cos(ang + Math.PI / 7), ey - ah * Math.sin(ang + Math.PI / 7));
+    ctx.closePath();
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.fill();
+  }
+
+  function planBFS(src){
+    const f = [];
+    const dist = {}; Object.keys(NODES).forEach(n => dist[n] = Infinity);
+    dist[src] = 0;
+    const queue = [src], visited = new Set();
+    f.push({msg:`BFS from ${src}. dist[${src}]=0; queue=[${src}].`, state:{dist:{...dist}}, hi:{source:src, frontier:new Set([src])}});
+    while (queue.length){
+      const u = queue.shift();
+      if (visited.has(u)) continue;
+      visited.add(u);
+      f.push({msg:`Dequeue ${u} (dist=${dist[u]}). Examine neighbors.`, state:{dist:{...dist}}, hi:{visited:new Set(visited), frontier:new Set(queue), current:u}});
+      for (const {to:v} of ADJ[u]){
+        if (dist[v] === Infinity){
+          dist[v] = dist[u] + 1;
+          queue.push(v);
+          f.push({msg:`Discover ${v} via ${u}. dist[${v}]=${dist[v]}. Enqueue.`, state:{dist:{...dist}}, hi:{visited:new Set(visited), frontier:new Set(queue), current:u, relaxedEdge:{u,v}}});
+        }
+      }
+    }
+    f.push({msg:`BFS complete. ${formatDist(dist)}.`, state:{dist:{...dist}}, hi:{visited:new Set(visited)}});
+    return f;
+  }
+
+  function planDFS(src){
+    const f = [];
+    const visited = new Set();
+    const stack = [src];
+    const order = [];
+    f.push({msg:`DFS from ${src}. stack=[${src}].`, state:{}, hi:{source:src, frontier:new Set([src])}});
+    while (stack.length){
+      const u = stack.pop();
+      if (visited.has(u)) continue;
+      visited.add(u); order.push(u);
+      f.push({msg:`Pop ${u}. Order: [${order.join(', ')}].`, state:{}, hi:{visited:new Set(visited), frontier:new Set(stack), current:u}});
+      const neigh = ADJ[u].map(e => e.to).slice().reverse();
+      for (const v of neigh){
+        if (!visited.has(v)){
+          stack.push(v);
+          f.push({msg:`Push ${v} onto stack from ${u}.`, state:{}, hi:{visited:new Set(visited), frontier:new Set(stack), current:u, relaxedEdge:{u,v}}});
+        }
+      }
+    }
+    f.push({msg:`DFS complete. Discovery order: [${order.join(', ')}].`, state:{}, hi:{visited:new Set(visited)}});
+    return f;
+  }
+
+  function planDijkstra(src){
+    const f = [];
+    const dist = {}; Object.keys(NODES).forEach(n => dist[n] = Infinity);
+    dist[src] = 0;
+    const pq = [{d:0, v:src}];
+    const visited = new Set();
+    f.push({msg:`Dijkstra from ${src}. dist[${src}]=0; PQ=[(0,${src})].`, state:{dist:{...dist}}, hi:{source:src, frontier:new Set([src])}});
+    while (pq.length){
+      pq.sort((a,b) => a.d - b.d);
+      const {d, v:u} = pq.shift();
+      if (visited.has(u) || d > dist[u]){
+        f.push({msg:`Pop (${d},${u}) — stale entry, skip.`, state:{dist:{...dist}}, hi:{visited:new Set(visited), frontier:new Set(pq.map(x=>x.v))}});
+        continue;
+      }
+      visited.add(u);
+      f.push({msg:`Extract-min: (${d},${u}). Finalize dist[${u}]=${d}.`, state:{dist:{...dist}}, hi:{visited:new Set(visited), frontier:new Set(pq.map(x=>x.v)), current:u}});
+      for (const {to:v, w} of ADJ[u]){
+        const alt = d + w;
+        if (alt < dist[v]){
+          const before = dist[v] === Infinity ? '∞' : dist[v];
+          dist[v] = alt;
+          pq.push({d:alt, v});
+          f.push({msg:`Relax ${u}→${v} (w=${w}): ${d}+${w}=${alt} < ${before}. Push (${alt},${v}).`, state:{dist:{...dist}}, hi:{visited:new Set(visited), frontier:new Set(pq.map(x=>x.v)), current:u, relaxedEdge:{u,v}}});
+        }
+      }
+    }
+    f.push({msg:`Dijkstra complete. ${formatDist(dist)}.`, state:{dist:{...dist}}, hi:{visited:new Set(visited)}});
+    return f;
+  }
+
+  function formatDist(d){
+    return Object.keys(d).map(k => `${k}:${d[k]===Infinity?'∞':d[k]}`).join(', ');
+  }
+
+  function onInit(){
+    const algo = document.getElementById('graphAlgo').value;
+    const src = document.getElementById('graphSrc').value;
+    if (algo === 'bfs') frames = planBFS(src);
+    else if (algo === 'dfs') frames = planDFS(src);
+    else frames = planDijkstra(src);
+    state = frames[0]?.state || {};
+    setStatus(`${algo.toUpperCase()} from ${src} planned in ${frames.length} steps. Click Step or Play.`);
+    render({}, {source:src, frontier:new Set([src])});
+  }
+
+  function onStep(){
+    if (frames.length === 0){ setStatus('No pending steps. Click Initialize first.'); return; }
+    const fr = frames.shift();
+    state = fr.state || state;
+    render(state, fr.hi);
+    setStatus(fr.msg);
+  }
+
+  function onPlay(){
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; setStatus('Paused.'); return; }
+    if (frames.length === 0){ setStatus('Nothing to play. Click Initialize first.'); return; }
+    const speed = parseInt(speedEl.value, 10);
+    autoTimer = setInterval(() => {
+      if (frames.length === 0){ clearInterval(autoTimer); autoTimer = null; return; }
+      onStep();
+    }, speed);
+  }
+
+  function onReset(){
+    frames = []; state = null;
+    if (autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    render({}, {});
+    setStatus('Reset. Pick an algorithm and source, then Initialize.');
+  }
+})();
+</script>
+
+<script>
+/* ============================================================
+   QUIZ ENGINE — supports MCQ, matching, and case-study questions.
+
+   A question is identified by data-q-idx and (optionally) data-qtype:
+     - default / "mcq" / "case"  : single-correct radio answer in data-correct
+     - "match"                    : data-correct is a JSON map {rowKey: optionVal, …}
+============================================================ */
+(function(){
+  function feedbackText(quizName, qIdx, correct){
+    const fb = {
+      heaps: {
+        '1': 'Extract from a heap is O(log N) — replace root with last, then sift-down at most ⌊log₂ N⌋ levels.',
+        '2': 'parent(7) = (7−1)//2 = 3. Memorize: parent = (i−1)//2.',
+        '3': 'Most nodes are leaves (zero work); the geometric series ∑ h/2ʰ converges to a constant ⇒ total work ≤ 2N.',
+        '4': 'Replace root with last (35), then sift-down: 35 vs children 30, 40 → swap with 40 → settles to [40, 30, 35, 10, 20].',
+        '5': 'A min-heap of size K streams the top-K in O(N log K). For K = 100 this is ≈ O(N).',
+        '6': 'Insert and Extract are O(log n). Peek is O(1) — the root is right there. Build-heap is O(n) by the sum-of-heights argument. Heap-sort is n extracts, each O(log n) ⇒ O(n log n).',
+        '7': 'Trace: 80 → [80]; 95 → [80,95]; 50 → [50,80,95]; 110>50, replace → top-3 now {80,95,110}; 70<80, skip; 120>80, replace → top-3 now {95,110,120}; 90<95, skip. Final top-3 = {95, 110, 120}.'
+      },
+      graphs: {
+        '1': 'Each vertex enqueued once + each edge scanned once = O(V + E) on adjacency lists.',
+        '2': 'Dijkstra\'s greedy "next pop is final" invariant relies on non-negative weights. Use Bellman–Ford for negative edges.',
+        '3': 'The graph is sparse and unweighted. BFS on an adjacency list is the right tool — Dijkstra adds heap overhead with no benefit.',
+        '4': 'Topological sort orders a DAG so every edge u→v has u before v. Cycles ⇒ no valid build order ⇒ error.',
+        '5': 'Each edge relaxation may push a new (alt, v) onto the heap, costing O(log V). Total: O((V+E) log V).',
+        '6': 'BFS for unweighted shortest paths. DFS for ordering / cycles. Dijkstra requires non-negative weights. Bellman–Ford handles negatives in O(V·E).',
+        '7': 'Pop (0,A). Relax A→B: 0+4=4 < ∞ ⇒ dist[B]=4. Relax A→C: 0+1=1 < ∞ ⇒ dist[C]=1. D and E remain ∞ — they are not direct neighbours of A. So dist = {A:0, B:4, C:1, D:∞, E:∞}.'
+      }
+    };
+    return fb[quizName]?.[qIdx] || (correct ? 'Correct.' : 'Not quite — review the relevant section.');
+  }
+
+  // Returns true / false / null (null = nothing chosen yet)
+  function gradeQuestion(q){
+    const qtype = q.dataset.qtype || 'mcq';
+    if (qtype === 'match'){
+      const correct = JSON.parse(q.dataset.correct);
+      const sels = Array.from(q.querySelectorAll('select[data-match]'));
+      // require all selects to have a non-empty pick
+      if (sels.some(s => !s.value)) return null;
+      // every row must match
+      return sels.every(s => s.value === correct[s.dataset.match]);
+    } else {
+      const correct = q.dataset.correct;
+      const chosen = Array.from(q.querySelectorAll('input[type=radio]')).find(r => r.checked);
+      if (!chosen) return null;
+      return chosen.value === correct;
+    }
+  }
+
+  function markAnswers(q){
+    const qtype = q.dataset.qtype || 'mcq';
+    if (qtype === 'match'){
+      const correct = JSON.parse(q.dataset.correct);
+      q.querySelectorAll('.match-row').forEach(row => {
+        const key = row.dataset.row;
+        const sel = row.querySelector('select');
+        const ok = sel.value === correct[key];
+        row.classList.toggle('correct', ok);
+        row.classList.toggle('wrong', !ok);
+        if (!ok){
+          // append the right answer label after the select for clarity
+          if (!row.querySelector('.cv')){
+            const right = sel.querySelector(`option[value="${correct[key]}"]`)?.textContent || correct[key];
+            const cv = document.createElement('span');
+            cv.className = 'cv';
+            cv.textContent = '✓ correct: ' + right;
+            row.appendChild(cv);
+          }
+        }
+        sel.disabled = true;
+      });
+    } else {
+      const correct = q.dataset.correct;
+      const chosen = Array.from(q.querySelectorAll('input[type=radio]')).find(r => r.checked);
+      q.querySelectorAll('.q-option').forEach(o => o.classList.remove('correct','wrong','selected'));
+      q.querySelectorAll('.q-option').forEach(o => {
+        const inp = o.querySelector('input');
+        if (inp.value === correct) o.classList.add('correct');
+        else if (chosen && inp.value === chosen.value) o.classList.add('wrong');
+      });
+      q.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+    }
+  }
+
+  document.querySelectorAll('[data-quiz]').forEach(quizRoot => {
+    const quizName = quizRoot.dataset.quiz;
+    const qs = quizRoot.querySelectorAll('.quiz-q');
+    const total = qs.length;
+    const verified = new Set();
+
+    qs.forEach(q => {
+      // MCQ — clicking a radio adds .selected to its label
+      q.querySelectorAll('input[type=radio]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          q.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+          inp.closest('.q-option').classList.add('selected');
+        });
+      });
+
+      // verify button — works for MCQ, match, case
+      const btn = q.querySelector('[data-verify]');
+      btn.addEventListener('click', () => {
+        const idx = q.dataset.qIdx;
+        const result = gradeQuestion(q);
+        if (result === null) return;     // nothing answered yet
+
+        markAnswers(q);
+
+        const fb = q.querySelector('.q-feedback');
+        fb.classList.remove('show','correct','wrong');
+        if (result){
+          fb.textContent = '✓ Correct. ' + feedbackText(quizName, idx, true);
+          fb.classList.add('show','correct');
+        } else {
+          fb.textContent = '✗ ' + feedbackText(quizName, idx, false);
+          fb.classList.add('show','wrong');
+        }
+        btn.disabled = true;
+        verified.add(idx);
+
+        // Final score when all are answered
+        if (verified.size === total){
+          let earned = 0;
+          qs.forEach(qx => { if (gradeQuestion(qx) === true) earned += 1; });
+          const pct = Math.round(100 * earned / total);
+          const resultEl = document.getElementById(quizName + '-result');
+          const scoreEl = document.getElementById(quizName + '-score');
+          const msgEl = document.getElementById(quizName + '-msg');
+          resultEl.style.display = 'block';
+          scoreEl.textContent = `${earned} / ${total}`;
+          let m;
+          if (pct === 100) m = 'Perfect! Move on to the next chapter.';
+          else if (pct >= 80) m = 'Strong understanding. Review any missed questions before moving on.';
+          else if (pct >= 60) m = 'Decent grasp — re-read the Theory tab and try the Interactive visualizer again.';
+          else m = 'Take another pass: Theory → Interactive → Practice, then retake.';
+          msgEl.textContent = `${pct}% — ${m}`;
+          try {
+            const k = 'etb_quiz_' + quizName;
+            const hist = JSON.parse(localStorage.getItem(k) || '[]');
+            hist.push({when: Date.now(), earned, total, pct});
+            localStorage.setItem(k, JSON.stringify(hist));
+          } catch(e){}
+          resultEl.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
